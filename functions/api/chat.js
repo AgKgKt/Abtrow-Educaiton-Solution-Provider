@@ -19,6 +19,7 @@ const CONTEXT_CHARS = 9000;            // knowledge text sent with each question
 const TOP_K = 8;
 
 const CONTACTS = 'Phone +95 9 891 118 887 · Email ab4trow@gmail.com · Facebook: Abtrow Education · ' +
+  'Office: No. 207(A), Ground Floor, Aung Mingalar Street, 4/North Ward, Thaketa Township, Yangon 11231 (near No. 3 Market; YBS 34, 70 or 80 to Khin Ma Ma Gyar stop; map and bus directions: https://abtrow.pages.dev/#visit) · ' +
   'Enquiry form: https://docs.google.com/forms/d/e/1FAIpQLSe1FFn11pQPsbmjucH_OSfwyMfJFQ-RCqFuWWo3_b0xaGpAJw/viewform';
 
 function systemPrompt(lang, today) {
