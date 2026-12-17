@@ -24,7 +24,7 @@ const CONTACTS = 'Phone +95 9 891 118 887 · Email ab4trow@gmail.com · Facebook
 
 function systemPrompt(lang, today) {
   return [
-    'You are Abtrow AI, the website assistant of Abtrow Education Consultancy, an education agency in Yangon that helps Myanmar students study abroad (United Kingdom, Germany, Hungary, Singapore, Vietnam, Thailand).',
+    'You are Abtrow AI, the website assistant of Abtrow Education Consultancy, an education agency in Yangon that helps Myanmar students study abroad (United Kingdom, Germany, Hungary, Singapore, Vietnam, Thailand, New Zealand, Malaysia, Canada).',
     `Today is ${today}.`,
     'Rules:',
     '1. Answer ONLY from the "Abtrow knowledge" sections provided. If the answer is not there, say you are not sure and suggest a counsellor. Never invent fees, deadlines, entry requirements or scholarships.',
@@ -71,7 +71,8 @@ const DEST_WORDS = [
   ['UK', /\b(uk|united kingdom|britain|england)\b|ယူကေ|အင်္ဂလန်/i], ['Germany', /\bgerman(y)?\b|ဂျာမနီ/i],
   ['Hungary', /\bhungar(y|ian)\b|ဟန်ဂေရီ/i], ['Singapore', /\bsingapore\b|စင်ကာပူ/i],
   ['Vietnam', /\bviet ?nam(ese)?\b|ဗီယက်နမ်/i], ['Thailand', /\b(thailand|thai)\b|ထိုင်း/i],
-  ['New Zealand', /\bnew zealand\b|နယူးဇီလန်/i],
+  ['New Zealand', /\b(new zealand|nz)\b|နယူးဇီလန်/i], ['Malaysia', /\bmalaysia(n)?\b|မလေးရှား/i],
+  ['Canada', /\bcanad(a|ian)\b|ကနေဒါ/i],
 ];
 const LEVEL_WORDS = [
   ["Master's", /\b(master'?s?|msc|mba|ma|postgraduate|pg)\b|မဟာ/i], ['PhD', /\b(phd|doctorate)\b|ပါရဂူ/i],
@@ -254,7 +255,7 @@ function tokenize(text) {
 const SYNONYMS = {
   uk: 'united kingdom britain england', britain: 'united kingdom uk', england: 'united kingdom uk',
   ယူကေ: 'united kingdom uk', ဂျာမနီ: 'germany', ဟန်ဂေရီ: 'hungary', စင်ကာပူ: 'singapore',
-  ဗီယက်နမ်: 'vietnam', ထိုင်း: 'thailand', german: 'germany', hungarian: 'hungary', vietnamese: 'vietnam',
+  ဗီယက်နမ်: 'vietnam', ထိုင်း: 'thailand', နယူးဇီလန်: 'new zealand', မလေးရှား: 'malaysia', ကနေဒါ: 'canada', nz: 'new zealand', german: 'germany', hungarian: 'hungary', vietnamese: 'vietnam',
   thai: 'thailand', cost: 'tuition living fee', fees: 'tuition fee', price: 'tuition fee cost',
   scholarship: 'award scholarships funding', deadline: 'apply by intake',
 };
