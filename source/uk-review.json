@@ -115,10 +115,10 @@
    "urls": [
     "https://isc.londonmet.ac.uk/our-programmes/international-foundation-programme/",
     "https://www.londonmet.ac.uk/courses/undergraduate/health-and-social-care-top-up---bsc-hons/",
-    "https://intranet.londonmet.ac.uk/courses/undergraduate/architecture-including-foundation-year---ba-hons/",
+    "https://www.londonmet.ac.uk/courses/undergraduate/architecture-including-foundation-year---ba-hons/",
     "https://www.londonmet.ac.uk/schools/art-architecture-and-design/",
     "https://www.londonmet.ac.uk/courses/postgraduate/doctor-of-philosophy---mphil--phd/",
-    "https://scdm.londonmet.ac.uk/research/centres-groups-and-units/the-centre-for-urban-and-built-ecologies/architecture-of-rapid-change-and-scarce-resources/"
+    "https://www.londonmet.ac.uk/research/centres-groups-and-units/the-centre-for-urban-and-built-ecologies/"
    ],
    "cug": 129,
    "guardian": 67,
@@ -160,7 +160,7 @@
    "top": "Health Studies · registered professionals",
    "urls": [
     "https://www.qub.ac.uk/Study/Download-a-Prospectus/international-prospectus-2026.pdf#page=20",
-    "https://meet.qub.ac.uk/schools/SchoolofNursingandMidwifery/Study/ContinuingProfessionalDevelopment/DegreeProgrammes/courses/BScHonsinHealthStudies.html",
+    "https://www.qub.ac.uk/schools/SchoolofNursingandMidwifery/Study/ContinuingProfessionalDevelopment/DegreeProgrammes/courses/BScHonsinHealthStudies.html",
     "https://www.qub.ac.uk/courses/undergraduate/biomedical-science-bsc-b940/",
     "https://www.qub.ac.uk/courses/postgraduate-taught/cancer-medicine-mscres/",
     "https://www.qub.ac.uk/Study/postgraduate/research-degrees/degree-types/",
@@ -220,7 +220,7 @@
    "urls": [
     "https://www.gre.ac.uk/undergraduate-courses/engsci/biology-bsc-hons-ext/2026",
     "https://www.gre.ac.uk/undergraduate-courses/business-school/business-studies-ba-hons-top-up",
-    "https://w3.gre.ac.uk/undergraduate-courses/engsci/human-nutrition-bsc-hons.html",
+    "https://www.gre.ac.uk/undergraduate-courses/engsci/human-nutrition-bsc-hons",
     "https://www.gre.ac.uk/postgraduate-courses/engsci/food-innovation-with-industrial-practice-msc/2026",
     "https://www.gre.ac.uk/postgraduate-courses/eduhea/mphil-phd-human-sciences",
     "https://www.gre.ac.uk/postgraduate-courses/engsci/food-innovation-with-industrial-practice-msc"
@@ -286,8 +286,8 @@
     "",
     "https://www.abdn.ac.uk/study/documents/Engineering%20Undergraduate%20Guide%202024%20DIGITAL.pdf#page=12",
     "https://www.abdn.ac.uk/media/site/research/documents/Energy-Masters-Prospectus.pdf#page=56",
-    "https://www.abdn.ac.uk/staffnet/documents/academic-quality-handbook/Code%20of%20Practice%20Postgraduate%20Research%20Students.pdf#page=8",
-    "https://www.abdn.ac.uk/research/documents/CET%20Brochure%202023_WEB.pdf#page=6"
+    "https://www.abdn.ac.uk/study/postgraduate-research/",
+    "https://www.abdn.ac.uk/research/interdisciplinary/energy-transition/study/masters-programmes/"
    ],
    "cug": 32,
    "guardian": 50,
@@ -397,7 +397,7 @@
    "nation": "Scotland",
    "top": "Business & Sustainability · New College Lanarkshire",
    "urls": [
-    "https://psmd.uws.ac.uk/UWS/Programme-Specifications/Undergraduate/Business-and-Creative-Industries/BA%20%28Hons%29%20International%20Business%20Pathways%20with%20Foundation%20-%20Programme%20Specification%2025-26.pdf#page=1",
+    "https://www.uws.ac.uk/study/undergraduate/undergraduate-course-search/",
     "https://www.uws.ac.uk/study/undergraduate/undergraduate-course-search/business-and-sustainability-new-college-lanarkshire",
     "https://www.uws.ac.uk/study/undergraduate/undergraduate-course-search/mechanical-engineering/",
     "https://www.uws.ac.uk/study/postgraduate/subject-areas/study-engineering-at-uws/",
@@ -494,7 +494,7 @@
     "https://www.uca.ac.uk/study/levels-of-study/undergraduate/fashion/",
     "https://www.uca.ac.uk/study/levels-of-study/postgraduate/fashion/",
     "https://www.uca.ac.uk/study/courses/mphil-phd/",
-    "https://www.theagency.uca.ac.uk/study/courses/ba-fashion-business-management/"
+    "https://www.uca.ac.uk/study/courses/ba-fashion-business-management/"
    ],
    "cug": 85,
    "guardian": 73,

@@ -9,8 +9,8 @@
     email: 'ab4trow@gmail.com',
     form: 'https://docs.google.com/forms/d/e/1FAIpQLSe1FFn11pQPsbmjucH_OSfwyMfJFQ-RCqFuWWo3_b0xaGpAJw/viewform',
     facebook: 'https://www.facebook.com/profile.php?id=100057232518522',
-    messenger: '',   // e.g. 'https://m.me/YourPageUsername'
-    viber: '',       // e.g. 'viber://chat?number=%2B959891118887'
+    messenger: 'https://m.me/100057232518522',
+    viber: 'viber://chat?number=%2B959891118887',
     telegram: ''     // e.g. 'https://t.me/YourUsername'
   };
   var API = '/api/chat';
