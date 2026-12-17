@@ -470,12 +470,19 @@ async function runTool(name, args, ctx) {
     let hits = base.filter((u) => words.every((w) => `${u.name} ${u.city} ${u.programmes.join(' ')}`.toLowerCase().includes(w)));
     const relaxed = words.length && !hits.length;
     if (relaxed) hits = base;
+    // The website shows only example programmes, so no subject match does not mean no such course.
+    let widened = false;
+    if (!hits.length && args.country && (args.subject || args.level)) {
+      hits = d.institutions.filter((u) => u.country === args.country);
+      widened = true;
+    }
     const qs = new URLSearchParams();
     for (const k of ['country', 'subject', 'level']) if (args[k]) qs.set(k, args[k]);
     const url = `${home}universities/${qs.toString() ? '?' + qs : ''}`;
     ctx.sources.push({ title: lang === 'my' ? 'တက္ကသိုလ်ရှာဖွေရန်' : 'University search', url });
     return {
       total: hits.length, keywords_ignored: relaxed || undefined, search_page: url,
+      subject_filter_removed: widened ? 'No institution in this country lists this subject among its EXAMPLE programmes on the website. These are all the institutions listed for the country; many of them may still teach this subject. Do NOT say none offer it: name a few and say an Abtrow counsellor can check which offer this subject.' : undefined,
       results: hits.slice(0, 8).map((u) => ({
         name: u.name, country: C[u.country] ? C[u.country].en : u.country, city: u.city, levels: u.levels,
         programmes: u.programmes.slice(0, 4), profile: home + u.profile })),
@@ -612,6 +619,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
         `English answer: ${f.a_en}\nMyanmar answer: ${f.a_my}`).join('\n\n')
     : '(none)';
 
+  const ukMentioned = profile.destination === 'UK' || /\b(uk|united kingdom|britain|england|scotland|wales)\b|ယူကေ|အင်္ဂလန်/i.test(users.map((m) => m.content).join(' '));
   const payload = {
     model: env.OPENAI_MODEL || DEFAULT_MODEL,
     max_completion_tokens: 700,
@@ -621,6 +629,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
       { role: 'system', content: `Approved Abtrow answers (use only if one fits the question):\n\n${approvedText}` },
       { role: 'system', content: `What we know about this student: ${describeProfile(profile)}.` },
       ...messages,
+      ...(ukMentioned ? [{ role: 'system', content: 'The United Kingdom is part of this conversation: your reply MUST include the rule 2 warning (since 26 March 2026 the UK refuses overseas Student visa applications where the main applicant declares Myanmar as their main nationality; check the rules before paying any deposit).' }] : []),
       { role: 'system', content: 'Reminder: follow rule 13 (at most one short question for a missing detail) and rule 14 (end with [[profile: ...]] if the student stated details such as subject, qualification, budget, intake or English score).' },
     ],
   };
