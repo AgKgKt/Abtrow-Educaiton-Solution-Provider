@@ -13,9 +13,10 @@ If the AI isn't set up yet (for example on GitHub Pages), option 1 is greyed out
 functions/api/chat.js              ← the chatbot server (Cloudflare Pages Function, keeps your API key secret)
 tools/abtrow_ai.py                 ← builds docs/ai/knowledge.json and adds the button to every page
 tools/talk.js, tools/talk.css      ← the button and chat window
-tools/check_links.py               ← weekly broken-link check
-.github/workflows/check-links.yml  ← runs that check every Monday
+tools/check_links.py               ← broken-link check (run manually)
 ```
+
+No `.github/workflows/check-links.yml` is included in this repository.
 
 ## 1. Build and push
 
@@ -73,4 +74,4 @@ Never put the key in any file in GitHub.
 
 ## Weekly link check
 
-After you push, GitHub runs `tools/check_links.py` every Monday (or on demand: **Actions → Weekly link check → Run workflow**). If a GOV.UK, embassy or university link breaks, the run fails and GitHub emails you the list.
+Run `python3 tools/check_links.py` from the project folder to check external links in `docs/`. No scheduled workflow is included, so this check does not run automatically.
