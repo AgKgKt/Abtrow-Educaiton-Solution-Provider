@@ -7,8 +7,13 @@
  *   ALLOWED_ORIGINS  (Text, optional)    comma list of sites allowed to call this API
  * Optional binding: a KV namespace named RATE_LIMIT gives a firm per-visitor hourly limit.
  *
- * Chats are not stored or logged.
+ * Search is hybrid: word matching (BM25) plus meaning (OpenAI embeddings in docs/ai/vectors.json, made by
+ * tools/embed.py in the Cloudflare build). Without vectors.json it falls back to word matching only.
+ * Counselling tools the model can call: search_universities, get_cost_estimate, register_enquiry, talk_to_counsellor.
+ *
+ * Chats are not stored or logged. register_enquiry sends the student's name and contact to Abtrow only after they agree.
  */
+import { onRequestPost as sendEnquiry } from './enquiry.js';
 
 const DEFAULT_MODEL = 'gpt-4o-mini';   // change here or set OPENAI_MODEL to a current low-cost model
 const DEFAULT_ORIGINS = ['https://www.abtrow.com', 'https://abtrow.com', 'https://abtrow.pages.dev'];
@@ -17,10 +22,13 @@ const MAX_USER_CHARS = 800;
 const MAX_HISTORY = 10;
 const CONTEXT_CHARS = 9000;            // knowledge text sent with each question
 const TOP_K = 8;
+const EMB_MODEL = 'text-embedding-3-small';
+const EMB_DIM = 256;
+const MAX_TOOL_ROUNDS = 3;
 
 const CONTACTS = 'Phone or Viber +95 9 891 118 887 · Facebook Messenger m.me/100057232518522 · Email ab4trow@gmail.com · Facebook: Abtrow Education · ' +
-  'Office: No. 207(A), Ground Floor, Aung Mingalar Street, 4/North Ward, Thaketa Township, Yangon 11231 (near No. 3 Market; YBS 34, 70 or 80 to Khin Ma Ma Gyar stop; map and bus directions: https://abtrow.pages.dev/#visit) · ' +
-  'Enquiry form: https://docs.google.com/forms/d/e/1FAIpQLSe1FFn11pQPsbmjucH_OSfwyMfJFQ-RCqFuWWo3_b0xaGpAJw/viewform';
+  'Office: No. 207(A), Ground Floor, Aung Mingalar Street, 4/North Ward, Thaketa Township, Yangon 11231 (near No. 3 Market; YBS 34, 70 or 80 to Khin Ma Ma Gyar stop; map and bus directions: https://abtrow.pages.dev/contact/#visit) · ' +
+  'Free consultation form: https://abtrow.pages.dev/contact/#enquiry';
 
 function systemPrompt(lang, today) {
   return [
@@ -41,6 +49,11 @@ function systemPrompt(lang, today) {
     '12. Be a warm, encouraging counsellor. Make the student feel Abtrow can help: where it fits, mention in one short phrase what Abtrow can do next for them (compare courses, check documents, plan costs and visa steps). There is no payment at the enquiry stage.',
     '13. Use "What we know about this student" and never ask again for something already known. If a missing detail would clearly improve your answer (destination, study level, subject, latest qualification, yearly budget, intake, English test score), end with ONE short, friendly question asking for the single most useful missing detail. Never ask more than one question.',
     '14. On the very last line, if the student stated new details about themselves, write them as [[profile: key=value; key=value]] using only these keys: destination, level, subject, qualification, budget, intake, english. Use only what the student actually said; omit the line if nothing new.',
+    'Tools:',
+    '15. When the student asks which universities, colleges or courses exist (by country, subject or level), call search_universities with what you know (use the student profile too) and name up to 5 results with their city and level. Say the list is from the Abtrow website and the student should confirm intakes, fees and entry rules. Never name an institution that the tool did not return.',
+    '16. When the student asks about first-year costs, tuition or living costs for a country, call get_cost_estimate and quote its figures as planning estimates, with the cost planner link.',
+    '17. register_enquiry sends the student\'s details to an Abtrow counsellor. Offer it when the student wants help applying, a consultation or a call back. Call it ONLY after the student has written their name and phone/Viber number in this chat AND clearly agreed that Abtrow may contact them. Never invent or guess these details. Never ask for passport, bank or ID details. After it succeeds, tell them a counsellor will contact them (no payment at the enquiry stage).',
+    '18. Call talk_to_counsellor when the student asks for a human, is upset, or needs a decision about their own case; then give the contact options it returns.',
   ].join('\n');
 }
 
@@ -104,6 +117,20 @@ function takeProfile(reply) {
 }
 
 /* ------------------------------------------------------------------ approved answers (docs/ai/faq.json) */
+/* The workbook answers were written before the Dec 2026 redesign: point their links at the new pages. */
+const OLD_LINKS = [
+  [/https:\/\/docs\.google\.com\/forms\/d\/e\/1FAIpQLSe1FFn11pQPsbmjucH_OSfwyMfJFQ-RCqFuWWo3_b0xaGpAJw\/viewform/g, 'https://abtrow.pages.dev/contact/#enquiry'],
+  [/(^|abtrow\.pages\.dev)(\/my)?\/#budget\b/g, '$1$2/costs/'], [/(^|abtrow\.pages\.dev)(\/my)?\/#countries\b/g, '$1$2/destinations/'],
+  [/(^|abtrow\.pages\.dev)(\/my)?\/#services\b/g, '$1$2/about/#services'], [/(^|abtrow\.pages\.dev)(\/my)?\/#visit\b/g, '$1$2/contact/#visit'],
+];
+function modernLinks(f) {
+  const fix = (v) => (typeof v === 'string' ? OLD_LINKS.reduce((t, [re, to]) => t.replace(re, to), v) : v);
+  for (const k of ['url_en', 'url_my', 'a_en', 'a_my']) f[k] = fix(f[k]);
+  if (f.url_en && f.url_en.startsWith('https://abtrow.pages.dev/')) f.url_en = f.url_en.slice(23);
+  if (f.url_my && f.url_my.startsWith('https://abtrow.pages.dev/')) f.url_my = f.url_my.slice(23);
+  return f;
+}
+
 let FAQ = null;
 
 async function loadFaq(env, request) {
@@ -112,7 +139,7 @@ async function loadFaq(env, request) {
     const res = await env.ASSETS.fetch(new URL('/ai/faq.json', request.url));
     if (!res.ok) throw new Error('faq missing');
     const data = await res.json();
-    const items = data.faq || [];
+    const items = (data.faq || []).map(modernLinks);
     const df = new Map();
     for (const f of items) {
       // The question counts three times so a matching question outweighs words in a long answer.
@@ -269,7 +296,9 @@ function expand(query) {
   return query + extra;
 }
 
-function search(kb, query, lang, page) {
+/* Hybrid search: BM25 word ranking and embedding (meaning) ranking, merged by reciprocal rank fusion.
+   Meaning search finds sections that use different words, which matters most for Burmese and mixed questions. */
+function bm25(kb, query) {
   const q = [...new Set(tokenize(expand(query)))];
   if (!q.length) return [];
   const k1 = 1.2, b = 0.75;
@@ -282,12 +311,29 @@ function search(kb, query, lang, page) {
       const idf = Math.log(1 + (kb.n - kb.df.get(t) + 0.5) / (kb.df.get(t) + 0.5));
       s += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * c.tokens.length / kb.avgLen));
     }
-    if (!s) continue;
+    if (s) scored.push([s, c]);
+  }
+  return scored.sort((x, y) => y[0] - x[0]);
+}
+
+function byMeaning(vectors, qvec, n) {
+  if (!vectors || !qvec) return [];
+  const out = [];
+  for (let i = 0; i < n; i++) out.push([cosine(vectors, i, qvec), i]);
+  return out.sort((x, y) => y[0] - x[0]);
+}
+
+function search(kb, query, lang, page, qvec) {
+  const RRF = 60, DEPTH = 40;
+  const fused = new Map();
+  bm25(kb, query).slice(0, DEPTH).forEach(([, c], r) => fused.set(c, (fused.get(c) || 0) + 1 / (RRF + r)));
+  byMeaning(VEC && VEC.chunks, qvec, kb.n).slice(0, DEPTH)
+    .forEach(([sim, i], r) => { if (sim > 0.2) { const c = kb.chunks[i]; fused.set(c, (fused.get(c) || 0) + 1 / (RRF + r)); } });
+  const scored = [...fused].map(([c, s]) => {
     if (c.lang === lang) s *= 1.25;
     if (page && c.url === page) s *= 1.15;
-    scored.push([s, c]);
-  }
-  scored.sort((x, y) => y[0] - x[0]);
+    return [s, c];
+  }).sort((x, y) => y[0] - x[0]);
   const picked = [];
   let used = 0;
   for (const [, c] of scored) {
@@ -297,6 +343,178 @@ function search(kb, query, lang, page) {
     used += c.text.length;
   }
   return picked;
+}
+
+/* ------------------------------------------------------------------ meaning vectors (docs/ai/vectors.json) */
+let VEC = null;
+
+async function loadVectors(env, request, kb, faq) {
+  if (VEC !== null) return VEC;
+  VEC = false;
+  try {
+    const res = await env.ASSETS.fetch(new URL('/ai/vectors.json', request.url));
+    if (!res.ok) return VEC;
+    const d = await res.json();
+    if (d.dim !== EMB_DIM || d.chunks_n !== kb.n) return VEC;   // stale: knowledge changed after the vectors were made
+    const dec = (b64) => { const bin = atob(b64); const a = new Int8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = (bin.charCodeAt(i) << 24) >> 24; return a; };
+    const faqIndex = new Map((d.faq_ids || []).map((id, i) => [id, i]));
+    VEC = { chunks: dec(d.chunks), faq: dec(d.faq || ''), faqIndex };
+  } catch (e) {
+    console.error('vectors unavailable', e && e.message);
+  }
+  return VEC;
+}
+
+function cosine(vectors, i, q) {
+  let s = 0;
+  const o = i * EMB_DIM;
+  for (let k = 0; k < EMB_DIM; k++) s += vectors[o + k] * q[k];
+  return s / 127;
+}
+
+async function embedQuery(env, text) {
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 4000);
+    const r = await fetch('https://api.openai.com/v1/embeddings', {
+      method: 'POST', signal: ctl.signal,
+      headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: EMB_MODEL, input: text.slice(0, 2000), dimensions: EMB_DIM }),
+    });
+    clearTimeout(timer);
+    if (!r.ok) return null;
+    const v = (await r.json()).data[0].embedding;
+    const n = Math.hypot(...v) || 1;
+    return Float32Array.from(v, (x) => x / n);
+  } catch {
+    return null;
+  }
+}
+
+/* Approved answers ranked by words and, when vectors exist, by meaning of the question. */
+function rankApproved(faq, text, qvec) {
+  const words = scoreFaq(faq, text);
+  if (!VEC || !qvec || !VEC.faq.length) return words;
+  const RRF = 60, fused = new Map(), cover = new Map(), sim = new Map();
+  words.slice(0, 20).forEach(({ f, cover: c }, r) => { fused.set(f, 1 / (RRF + r)); cover.set(f, c); });
+  faq.items.map((f) => {
+    const i = VEC.faqIndex.get(f.id);
+    return [i === undefined ? -1 : cosine(VEC.faq, i, qvec), f];
+  }).sort((x, y) => y[0] - x[0]).slice(0, 20).forEach(([v, f], r) => {
+    sim.set(f, v);
+    if (v > 0.3) fused.set(f, (fused.get(f) || 0) + 1 / (RRF + r));
+  });
+  return [...fused].sort((x, y) => y[1] - x[1])
+    .map(([f, s]) => ({ f, s, cover: Math.max(cover.get(f) || 0, (sim.get(f) || 0) >= 0.62 ? 1 : 0) }));
+}
+
+/* ------------------------------------------------------------------ counselling tools */
+const COUNTRY_KEYS = ['united-kingdom', 'germany', 'hungary', 'thailand', 'singapore', 'vietnam', 'new-zealand', 'malaysia', 'canada'];
+const SUBJECT_KEYS = ['business', 'computing', 'engineering', 'health', 'hospitality', 'arts', 'science', 'law'];
+const LEVEL_KEYS = ['Foundation', 'Diploma', 'UG', 'Top-up', 'PG', 'PhD'];
+
+const TOOLS = [
+  { type: 'function', function: {
+    name: 'search_universities',
+    description: 'Search the universities and colleges listed on the Abtrow website (131 institutions in 8 countries). Returns name, city, levels, example programmes and profile link.',
+    parameters: { type: 'object', additionalProperties: false, properties: {
+      country: { type: 'string', enum: COUNTRY_KEYS, description: 'Destination country' },
+      subject: { type: 'string', enum: SUBJECT_KEYS, description: 'business=Business & finance, computing=Computing & IT, health=Health & nursing, arts=Art, design & media, science=Science & environment, law=Law, education & social' },
+      level: { type: 'string', enum: LEVEL_KEYS, description: 'UG=bachelor, PG=master, Top-up=final-year top-up' },
+      keywords: { type: 'string', description: 'Optional words to match in name, city or programme, e.g. "nursing", "Auckland", "MBA"' },
+    } } } },
+  { type: 'function', function: {
+    name: 'get_cost_estimate',
+    description: 'First-year cost example for a country from the Abtrow cost planner: tuition, living costs, visa and other fees, with sources.',
+    parameters: { type: 'object', additionalProperties: false, required: ['country'], properties: {
+      country: { type: 'string', enum: COUNTRY_KEYS } } } } },
+  { type: 'function', function: {
+    name: 'register_enquiry',
+    description: 'Send the student\'s enquiry to an Abtrow counsellor, who will contact them. Only when the student has typed their name and phone/Viber number in this chat and agreed to be contacted.',
+    parameters: { type: 'object', additionalProperties: false, required: ['name', 'contact', 'consent'], properties: {
+      name: { type: 'string', description: 'Name exactly as the student wrote it' },
+      contact: { type: 'string', description: 'Phone or Viber number exactly as the student wrote it' },
+      consent: { type: 'boolean', description: 'true only if the student clearly agreed that Abtrow may contact them' },
+      destination: { type: 'string', enum: [...COUNTRY_KEYS, 'not-sure'] },
+      level: { type: 'string', description: 'Study level, e.g. Bachelor\'s, Master\'s, Foundation' },
+      start: { type: 'string', description: 'Intended start, e.g. September 2027' },
+      message: { type: 'string', description: 'Short summary of what the student wants: subject, qualification, budget, questions' },
+    } } } },
+  { type: 'function', function: {
+    name: 'talk_to_counsellor',
+    description: 'Get Abtrow\'s human contact options (Viber, Messenger, phone, office, consultation form) when the student needs a person.',
+    parameters: { type: 'object', additionalProperties: false, properties: { reason: { type: 'string' } } } } },
+];
+
+let UNIS = null;
+async function loadUnis(env, request) {
+  if (UNIS) return UNIS;
+  try {
+    const res = await env.ASSETS.fetch(new URL('/data/institutions.json', request.url));
+    UNIS = res.ok ? await res.json() : { institutions: [], countries: [] };
+  } catch { UNIS = { institutions: [], countries: [] }; }
+  return UNIS;
+}
+
+function digits(s) { return String(s || '').replace(/\D+/g, ''); }
+
+async function runTool(name, args, ctx) {
+  const { env, request, lang, users, kb, waitUntil } = ctx;
+  const home = lang === 'my' ? '/my/' : '/';
+  if (name === 'search_universities') {
+    const d = await loadUnis(env, request);
+    const C = Object.fromEntries((d.countries || []).map((c) => [c.key, c]));
+    const words = String(args.keywords || '').toLowerCase().split(/\s+/).filter((w) => w.length > 1);
+    const base = d.institutions.filter((u) => (!args.country || u.country === args.country)
+      && (!args.subject || u.subjects.includes(args.subject)) && (!args.level || u.levels.includes(args.level)));
+    let hits = base.filter((u) => words.every((w) => `${u.name} ${u.city} ${u.programmes.join(' ')}`.toLowerCase().includes(w)));
+    const relaxed = words.length && !hits.length;
+    if (relaxed) hits = base;
+    const qs = new URLSearchParams();
+    for (const k of ['country', 'subject', 'level']) if (args[k]) qs.set(k, args[k]);
+    const url = `${home}universities/${qs.toString() ? '?' + qs : ''}`;
+    ctx.sources.push({ title: lang === 'my' ? 'တက္ကသိုလ်ရှာဖွေရန်' : 'University search', url });
+    return {
+      total: hits.length, keywords_ignored: relaxed || undefined, search_page: url,
+      results: hits.slice(0, 8).map((u) => ({
+        name: u.name, country: C[u.country] ? C[u.country].en : u.country, city: u.city, levels: u.levels,
+        programmes: u.programmes.slice(0, 4), profile: home + u.profile })),
+      note: 'From the Abtrow website. Confirm current intakes, fees and entry requirements with the institution or an Abtrow counsellor.',
+    };
+  }
+  if (name === 'get_cost_estimate') {
+    const url = `${home}costs/?country=${args.country}`;
+    const hit = kb.chunks.find((c) => c.url === `/costs/?country=${args.country}` && c.lang === 'en');
+    const my = kb.chunks.find((c) => c.url === `/my/costs/?country=${args.country}` && c.lang === 'my');
+    if (!hit) return { found: false, cost_planner: url };
+    ctx.sources.push({ title: lang === 'my' ? 'ပထမနှစ် ကုန်ကျစရိတ်' : 'Cost planner', url });
+    return { found: true, cost_planner: url, estimate: hit.text, estimate_my: my ? my.text : undefined };
+  }
+  if (name === 'register_enquiry') {
+    const said = users.map((m) => m.content).join('\n');
+    const phone = digits(args.contact);
+    if (args.consent !== true) return { ok: false, reason: 'The student has not agreed to be contacted. Ask first.' };
+    if (phone.length < 6 || !digits(said).includes(phone.slice(-6))) return { ok: false, reason: 'Ask the student to type their phone or Viber number.' };
+    if (!args.name || !said.toLowerCase().includes(String(args.name).toLowerCase().trim().split(/\s+/)[0])) return { ok: false, reason: 'Ask the student to type their name.' };
+    if (ctx.enquirySent) return { ok: true, already_sent: true };
+    const req = new Request(new URL('/api/enquiry', request.url), {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: args.name, contact: args.contact, consent: true, destination: args.destination || '',
+        level: args.level || '', start: args.start || '', message: `[Abtrow AI chat] ${args.message || ''}`, lang, page: 'Abtrow AI chat' }),
+    });
+    try {
+      const r = await (await sendEnquiry({ request: req, env, waitUntil })).json();
+      if (r.ok) ctx.enquirySent = true;
+      return r.ok ? { ok: true } : { ok: false, reason: 'Sending failed. Give the student the contact options instead.' };
+    } catch {
+      return { ok: false, reason: 'Sending failed. Give the student the contact options instead.' };
+    }
+  }
+  if (name === 'talk_to_counsellor') {
+    ctx.handoff = true;
+    return { contacts: CONTACTS };
+  }
+  return { error: 'unknown tool' };
 }
 
 /* ------------------------------------------------------------------ helpers */
@@ -352,7 +570,7 @@ export async function onRequestGet({ request, env }) {
   return json({ ok: Boolean(env.OPENAI_API_KEY), starters });
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   if (!env.OPENAI_API_KEY) return json({ error: 'not configured' }, 503);
   if (!originAllowed(request, env)) return json({ error: 'forbidden' }, 403);
   if (Number(request.headers.get('Content-Length') || 0) > 30000) return json({ error: 'too large' }, 413);
@@ -378,13 +596,15 @@ export async function onRequestPost({ request, env }) {
   const users = messages.filter((m) => m.role === 'user');
   const question = users[users.length - 1].content;
   const query = question + ' ' + (users.length > 1 ? users[users.length - 2].content : '');
-  const hits = search(kb, query, lang, page);
+  // Meaning vector of the question (one small embedding call), used with word search.
+  const [qvec] = await Promise.all([embedQuery(env, query), loadVectors(env, request, kb, faq)]);
+  const hits = search(kb, query, lang, page, VEC ? qvec : null);
   const context = hits.length
     ? hits.map((c, i) => `[${i + 1}] ${c.title} — ${c.section} (page ${c.url})\n${c.text}`).join('\n\n')
     : '(No matching Abtrow knowledge was found for this question.)';
 
   // The two closest approved answers, plus the country guide when the profile names a destination.
-  const ranked = scoreFaq(faq, question + ' ' + (profile.destination || ''));
+  const ranked = rankApproved(faq, question + ' ' + (profile.destination || ''), VEC ? qvec : null);
   const approved = ranked.slice(0, 2);
   const best = approved[0] && approved[0].cover >= 0.5 ? approved[0].f : null;
   const approvedText = approved.length
@@ -405,27 +625,45 @@ export async function onRequestPost({ request, env }) {
     ],
   };
 
-  let data;
-  try {
-    const r = await fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    data = await r.json();
-    if (!r.ok) {
-      console.error('OpenAI error', r.status, data && data.error && data.error.message);
-      return json({ error: 'model error' }, 502);
+  // Tool loop: the model may call counselling tools (up to MAX_TOOL_ROUNDS rounds), then answers.
+  const ctx = { env, request, lang, users, kb, waitUntil, sources: [], handoff: false, enquirySent: false };
+  const convo = payload.messages;
+  let reply = '';
+  for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
+    let data;
+    try {
+      const r = await fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...payload, messages: convo, tools: TOOLS, tool_choice: round < MAX_TOOL_ROUNDS ? 'auto' : 'none' }),
+      });
+      data = await r.json();
+      if (!r.ok) {
+        console.error('OpenAI error', r.status, data && data.error && data.error.message);
+        return json({ error: 'model error' }, 502);
+      }
+    } catch (e) {
+      console.error('OpenAI request failed', e && e.message);
+      return json({ error: 'model unreachable' }, 502);
     }
-  } catch (e) {
-    console.error('OpenAI request failed', e && e.message);
-    return json({ error: 'model unreachable' }, 502);
+    const msg = (data.choices && data.choices[0] && data.choices[0].message) || {};
+    if (msg.tool_calls && msg.tool_calls.length) {
+      convo.push({ role: 'assistant', content: msg.content || null, tool_calls: msg.tool_calls });
+      for (const call of msg.tool_calls) {
+        let args = {};
+        try { args = JSON.parse(call.function.arguments || '{}'); } catch { /* keep {} */ }
+        let out;
+        try { out = await runTool(call.function.name, args, ctx); } catch (e) { out = { error: 'tool failed' }; console.error('tool', call.function.name, e && e.message); }
+        convo.push({ role: 'tool', tool_call_id: call.id, content: JSON.stringify(out).slice(0, 6000) });
+      }
+      continue;
+    }
+    reply = msg.content || '';
+    break;
   }
-
-  let reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
   const learned = takeProfile(reply);
   reply = learned.text;
-  let handoff = /\[\[handoff\]\]/i.test(reply) || users.length >= 5 || PERSONAL.test(question);
+  let handoff = ctx.handoff || /\[\[handoff\]\]/i.test(reply) || users.length >= 5 || PERSONAL.test(question);
   const used = [];
   reply = reply.replace(/\[\[sources?:([^\]]*)\]\]/gi, (_, list) => {
     for (const n of list.match(/\d+/g) || []) used.push(Number(n));
@@ -440,6 +678,11 @@ export async function onRequestPost({ request, env }) {
     seen.add(bestUrl);
     sources.push({ title: (lang === 'my' && best.topic_my) || best.topic, url: bestUrl });
   }
+  for (const src of ctx.sources) {          // pages the tools used (university search, cost planner)
+    if (seen.has(src.url) || sources.length === 3) continue;
+    seen.add(src.url);
+    sources.push(src);
+  }
   for (const n of used) {
     const c = hits[n - 1];
     if (!c || seen.has(c.url)) continue;
@@ -451,5 +694,6 @@ export async function onRequestPost({ request, env }) {
   const newProfile = { ...profile, ...learned.found };
   const matched = best || (approved[0] && approved[0].f) || null;
   const suggestions = suggest(faq, question, lang, [...seenIds, ...(matched ? [matched.id] : [])], matched, newProfile);
-  return json({ reply, sources, handoff, profile: newProfile, suggestions, matched: best ? best.id : null });
+  return json({ reply, sources, handoff, profile: newProfile, suggestions, matched: best ? best.id : null,
+    enquiry: ctx.enquirySent || undefined, search: VEC && qvec ? 'hybrid' : 'words' });
 }

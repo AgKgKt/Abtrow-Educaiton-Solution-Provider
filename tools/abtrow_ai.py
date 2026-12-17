@@ -192,7 +192,7 @@ def cost_chunks() -> list[dict]:
                     text = (f"First-year cost example for {name}: {course}. Tuition {tc} {tuition:,}. "
                             f"Living costs per month: low {lc} {rng[0]:,}, middle {lc} {rng[1]:,}, high {lc} {rng[2]:,}. "
                             f"Fees: {fees}. {note} {proof} Sources: {srcs}. "
-                            "These are planning estimates; use the cost planner on the homepage with your own offer.")
+                            "These are planning estimates; use the cost planner (Costs page) with your own offer.")
                     section = f"Cost planner · {name}"
                 else:
                     text = (f"{name} ပထမနှစ်စရိတ် နမူနာ: {course}။ ကျောင်းလခ {tc} {tuition:,}။ "
@@ -202,12 +202,56 @@ def cost_chunks() -> list[dict]:
                 out.append({"title": (f"First-year cost planner · {name}" if lang == "en"
                                       else f"ပထမနှစ် ကုန်ကျစရိတ် · {name}"),
                             "section": section,
-                            "url": f"/?country={pid}#budget" if lang == "en" else f"/my/?country={pid}#budget",
+                            "url": f"/costs/?country={pid}" if lang == "en" else f"/my/costs/?country={pid}",
                             "lang": lang, "text": text})
         return out
     except Exception as err:  # the planner format changed: keep going without it
         print(f"warning: could not read cost planner figures ({err}); skipping them")
         return []
+
+
+def institution_chunks() -> list[dict]:
+    """University search data (docs/data/institutions.json): one section per country and subject, EN and MY."""
+    path = DOCS / "data" / "institutions.json"
+    if not path.exists():
+        print("note: docs/data/institutions.json not found, skipping university data")
+        return []
+    d = json.loads(path.read_text(encoding="utf-8"))
+    C = {c["key"]: c for c in d["countries"]}
+    L = {x["key"]: x for x in d["levels"]}
+    S = {x["key"]: x for x in d["subjects"]}
+    out = []
+    for ck, c in C.items():
+        rows = [u for u in d["institutions"] if u["country"] == ck]
+        if not rows:
+            continue
+        groups = [(sk, [u for u in rows if sk in u["subjects"]]) for sk in S] + [("", [u for u in rows if not u["subjects"]])]
+        for sk, us in groups:
+            if not us:
+                continue
+            for lang in ("en", "my"):
+                lab = (lambda x: x["en"]) if lang == "en" else (lambda x: x["my"])
+                subj = lab(S[sk]) if sk else ("Foundation and general programmes" if lang == "en" else "ဖောင်ဒေးရှင်းနှင့် အထွေထွေ")
+                lines = [f"{u['name']} ({u['city']}): " + ", ".join(lab(L[l]) for l in u["levels"])
+                         + (f"; programmes: {' · '.join(u['programmes'][:5])}" if u["programmes"] else "")
+                         + (f" [profile: /{'my/' if lang == 'my' else ''}{u['profile']}]") for u in us]
+                head = (f"Universities and colleges in {c['en']} for {subj} listed on the Abtrow website "
+                        f"({len(us)} of {len(rows)} in {c['en']}). Levels and example programmes; confirm current intakes, fees and entry rules with the institution or an Abtrow counsellor:"
+                        if lang == "en" else
+                        f"Abtrow ဝက်ဘ်ဆိုက်ပါ {c['my']}ရှိ {subj} ဘာသာရပ်အတွက် တက္ကသိုလ်နဲ့ ကောလိပ်များ ({len(rows)} ခုအနက် {len(us)} ခု)။ ဝင်ခွင့်၊ ကြေးနဲ့ စည်းကမ်းကို ကျောင်း (သို့) Abtrow အတိုင်ပင်ခံနဲ့ အတည်ပြုပါ:")
+                part, n = [], 1
+                def emit(part, n):
+                    url = ("/universities/" if lang == "en" else "/my/universities/") + f"?country={ck}" + (f"&subject={sk}" if sk else "")
+                    out.append({"title": (f"University search · {c['en']} · {subj}" if lang == "en" else f"တက္ကသိုလ်ရှာဖွေရန် · {c['my']} · {subj}"),
+                                "section": f"{c['en']} · {subj}" + (f" ({n})" if n > 1 else ""), "url": url, "lang": lang,
+                                "text": head + " " + "; ".join(part)})
+                for ln in lines:
+                    if part and len(head) + len("; ".join(part + [ln])) > MAX_CHUNK:
+                        emit(part, n); part, n = [], n + 1
+                    part.append(ln)
+                if part:
+                    emit(part, n)
+    return out
 
 
 # ---------------------------------------------------------------- widget
@@ -243,6 +287,7 @@ def main():
             seen.add(key)
             chunks.append(c)
     chunks += cost_chunks()
+    chunks += institution_chunks()
     for i, c in enumerate(chunks):
         c["id"] = i
     (DOCS / "ai").mkdir(exist_ok=True)
