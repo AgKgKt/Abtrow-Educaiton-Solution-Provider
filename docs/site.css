@@ -158,3 +158,30 @@ details.fold>.fold-body{padding:0 24px 22px}
 html[lang=my] .rgroup h3{font-size:1.1rem;line-height:1.8}
 .note{color:#4a5f80;font-size:.9rem;max-width:860px;margin-top:16px}
 @media(max-width:760px){.results{grid-template-columns:1fr}}
+
+/* universities search (stage 1) */
+.ubox{display:flex;gap:10px;max-width:760px}
+.ubox input{flex:1;font:inherit;font-size:1.05rem;padding:14px 18px;border:1.5px solid #c9d4e3;border-radius:12px;background:#fff}
+.ubox input:focus{outline:none;border-color:#f2b928;box-shadow:0 0 0 3px #f2b92833}
+.ufilters{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:14px}
+.ufilters label{display:grid;gap:4px;font-size:.85rem;color:#4a5f80}
+.ufilters select{font:inherit;font-size:.95rem;padding:9px 12px;border:1.5px solid #c9d4e3;border-radius:10px;background:#fff;min-width:170px}
+.ureset{font:inherit;background:none;border:0;color:#886011;text-decoration:underline;cursor:pointer;padding:10px 4px}
+.ucount{margin:22px 0 10px;font-weight:700;color:#021438}
+.ulist{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ulist article{width:auto;margin:0;align-self:stretch;border:1px solid #dbe3ee;border-radius:14px;padding:16px 18px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.ulist .place{font-size:.8rem;color:#4a5f80;text-transform:uppercase;letter-spacing:.04em}
+.ulist h3{margin:0;font:normal 1.2rem/1.35 Georgia,serif}.ulist h3 a{color:#021438}
+.ulist p{max-width:none;margin:0;font-size:.92rem;color:#24324a}
+.ulist .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ulist .tags span{font-size:.75rem;padding:3px 9px;border-radius:20px;background:#021438;color:#ffda83}
+.ulist .tags span.s{background:#eef2f7;color:#24324a}
+.ulist .links{display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;font-size:.9rem;font-weight:600}
+.ulist .links a{color:#886011}
+.ulist .none{grid-column:1/-1}
+.quick .ubox{margin-top:16px}.quick .ubox .btn{white-space:nowrap}
+.quick .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.quick .chips a{padding:7px 14px;border-radius:20px;border:1px solid #c9d4e3;background:#fff;color:#021438;font-size:.9rem;text-decoration:none}
+.quick .chips a:hover{border-color:#f2b928}
+@media(max-width:1000px){.ulist{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.ulist{grid-template-columns:1fr}.ufilters select{min-width:0;width:100%}.ufilters label{flex:1 1 45%}.ubox{flex-direction:column}}

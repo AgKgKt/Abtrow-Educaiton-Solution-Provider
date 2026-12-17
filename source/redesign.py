@@ -155,6 +155,101 @@ def results_html(m):
         for c in R['countries']) + '</div>'
 
 
+# ---------------------------------------------------------------- one institutions dataset (stage 1 database) + site search
+LEVELS = [('Foundation', 'Foundation', 'ဖောင်ဒေးရှင်း'), ('Diploma', 'Diploma', 'ဒီပလိုမာ'), ('UG', 'Bachelor’s', 'ဘွဲ့ကြို'),
+          ('Top-up', 'Top-up', 'Top-up'), ('PG', 'Master’s', 'ဘွဲ့လွန်'), ('PhD', 'PhD', 'ပါရဂူ')]
+LEVEL_ALIAS = {'Pathway': 'Foundation', 'Associate': 'Diploma', 'PG Dip': 'PG'}
+SUBJECTS = [('business', 'Business & finance', 'စီးပွားရေးနှင့် ဘဏ္ဍာရေး', 'business management financ account market commerce mba. econom bank logistic supply trade. entrepreneur hr. accountancy'),
+            ('computing', 'Computing & IT', 'ကွန်ပျူတာနှင့် IT', 'comput software data cyber it. artificial games game. digital network informatics'),
+            ('engineering', 'Engineering', 'အင်ဂျင်နီယာ', 'engineer mechan civil electric electron aviation aircraft architect construction robot automotive mechatronic'),
+            ('health', 'Health & nursing', 'ကျန်းမာရေးနှင့် သူနာပြု', 'nurs health medic biomed pharm dental dentist psycholog care. midwif physio'),
+            ('hospitality', 'Hospitality & tourism', 'ဟိုတယ်နှင့် ခရီးသွား', 'hospitality hotel touris culinary event'),
+            ('arts', 'Art, design & media', 'အနုပညာ၊ ဒီဇိုင်းနှင့် မီဒီယာ', 'art. design media film music fashion jewel creative photograph animation journalis'),
+            ('science', 'Science & environment', 'သိပ္ပံနှင့် ပတ်ဝန်းကျင်', 'science biolog chemi physic math environment agricult food sustainab meteorolog climate'),
+            ('law', 'Law, education & social', 'ဥပဒေ၊ ပညာရေးနှင့် လူမှုရေး', 'law. laws. legal politic social sociolog education teach linguist diplomac relations')]
+SUBJECT_TAGS = {'Business &amp; finance': 'business', 'Computing': 'computing', 'Engineering &amp; design': 'engineering',
+                'Health &amp; nursing': 'health', 'Hospitality &amp; tourism': 'hospitality', 'Arts': 'arts', 'Agriculture &amp; environment': 'science'}
+
+
+def strip_tags(x):
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', x)).strip()
+
+
+def build_dataset():
+    from html import unescape
+    rows = []
+    for k, en, my, region in COUNTRIES:
+        page = D / f'study-in-{k}' / 'index.html'
+        if not page.exists():
+            continue
+        for a in re.findall(r'<article class="uni".*?</article>', page.read_text(encoding='utf8'), re.S):
+            link = re.search(r'<h3><a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', a)
+            if not link or 'data-state="revoked"' in a:  # sponsor licence revoked: not an option for students
+                continue
+            place = re.search(r'<div class="place">(.*?)</div>', a)
+            progs = re.search(r'</h3>(?:<span[^>]*>.*?</span>)?\s*<p>(.*?)</p>', a, re.S)
+            tags = re.findall(r'<span>(.*?)</span>', (re.search(r'<div class="tags">(.*?)</div>', a) or re.match('', '')).group(1) or '')
+            extra = re.search(r'<p class="extra">(.*?)</p>', a, re.S)
+            note = re.search(r'data-note="([^"]*)"', a)
+            levels = []
+            for tg in tags:
+                lv = LEVEL_ALIAS.get(tg, tg)
+                if lv in [l for l, *_ in LEVELS] and lv not in levels:
+                    levels.append(lv)
+            programmes = [unescape(x).strip() for x in strip_tags(progs.group(1)).split(' · ')] if progs else []
+            text = ' ' + re.sub(r'[^a-z]+', ' ', ' '.join(programmes).lower()) + ' '
+            subjects = {SUBJECT_TAGS[tg] for tg in tags if tg in SUBJECT_TAGS}
+            subjects |= {key for key, _, _, words in SUBJECTS
+                         if any((f' {w[:-1]} ' in text or f' {w[:-1]}s ' in text) if w.endswith('.') else f' {w}' in text for w in words.split())}
+            path = link.group(1)
+            rows.append({'id': f'{k}/{path.rstrip("/").split("/")[-1]}', 'name': unescape(strip_tags(link.group(2))), 'country': k,
+                         'city': unescape(strip_tags(place.group(1)).split(' · ')[0]) if place else '',
+                         'programmes': [x for x in programmes if x], 'levels': sorted(levels, key=[l for l, *_ in LEVELS].index),
+                         'subjects': [key for key, *_ in SUBJECTS if key in subjects],
+                         'note': unescape(note.group(1)) if note else (unescape(strip_tags(extra.group(1))) if extra else ''),
+                         'profile': path.lstrip('/')})
+    return rows
+
+
+DATA = build_dataset()
+(D / 'data').mkdir(exist_ok=True)
+(D / 'data' / 'institutions.json').write_text(__import__('json').dumps({
+    'updated': date.today().isoformat(),
+    'countries': [{'key': k, 'en': en, 'my': my} for k, en, my, _ in COUNTRIES],
+    'levels': [{'key': a, 'en': b, 'my': c} for a, b, c in LEVELS],
+    'subjects': [{'key': a, 'en': b, 'my': c} for a, b, c, _ in SUBJECTS],
+    'institutions': DATA}, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
+
+
+def search_html(m):
+    t = make_t(m)
+    sel = lambda name, label, opts: (f'<label><span>{label}</span><select name="{name}"><option value="">{t("All", "အားလုံး")}</option>'
+                                     + ''.join(f'<option value="{v}">{x}</option>' for v, x in opts) + '</select></label>')
+    return (f'<form class="usearch" role="search" onsubmit="return false"><div class="ubox"><input type="search" name="q" autocomplete="off" '
+            f'placeholder="{t("Search a university, subject or city", "တက္ကသိုလ်၊ ဘာသာရပ် (သို့) မြို့ ရှာပါ")}" aria-label="{t("Search", "ရှာရန်")}"></div>'
+            f'<div class="ufilters">'
+            + sel('country', t('Country', 'နိုင်ငံ'), [(k, t(en, my)) for k, en, my, _ in COUNTRIES if COUNT[k]])
+            + sel('level', t('Level', 'အဆင့်'), [(a, t(b, c)) for a, b, c in LEVELS])
+            + sel('subject', t('Subject', 'ဘာသာရပ်'), [(a, t(b, c)) for a, b, c, _ in SUBJECTS])
+            + f'<button type="reset" class="ureset">{t("Clear", "ရှင်းမယ်")}</button></div></form>'
+            f'<p class="ucount" aria-live="polite"></p><div class="ulist" data-lang="{t("en", "my")}" '
+            f'data-l-profile="{t("View profile →", "ကျောင်းအကြောင်း →")}" data-l-ask="{t("Ask about this", "ဒီကျောင်းကို မေးမယ်")}" '
+            f'data-l-count="{t("{n} universities and colleges", "တက္ကသိုလ်နဲ့ ကောလိပ် {n} ခု")}" data-l-none="{t("No match. Try fewer filters, or ask us and we will check other options for you.", "ကိုက်ညီတာ မတွေ့ပါ။ စစ်ထုတ်မှု လျှော့ကြည့်ပါ (သို့) ကျွန်ုပ်တို့ကို မေးပါ။")}"></div>'
+            f'<noscript><p>{t("Turn on JavaScript to search, or choose a country below.", "ရှာဖွေရန် JavaScript ဖွင့်ပါ (သို့) အောက်က နိုင်ငံကို ရွေးပါ။")}</p></noscript>')
+
+
+def quick_search(m):
+    """Home page search bar with popular subjects (links into the Universities search)."""
+    t = make_t(m); home = t('/', '/my/')
+    chips = [('business', t('Business', 'စီးပွားရေး')), ('computing', t('Computer Science', 'ကွန်ပျူတာ')),
+             ('health', t('Nursing', 'သူနာပြု')), ('engineering', t('Engineering', 'အင်ဂျင်နီယာ')), ('hospitality', t('Hospitality', 'ဟိုတယ်'))]
+    return (f'<section id="find-uni" class="quick"><h2>{t("Find the right programme", "သင့်တော်တဲ့ သင်တန်းကို ရှာပါ")}</h2>'
+            f'<p>{t(f"Search {len(DATA)} universities and colleges in {sum(1 for k in COUNT if COUNT[k])} countries by subject, level and city.", f"နိုင်ငံ {num(sum(1 for k in COUNT if COUNT[k]), 1)} ခုမှ တက္ကသိုလ်နဲ့ ကောလိပ် {num(len(DATA), 1)} ခုကို ဘာသာရပ်၊ အဆင့်၊ မြို့အလိုက် ရှာပါ။")}</p>'
+            f'<form class="ubox" action="universities/" method="get"><input type="search" name="q" placeholder="{t("Search a university, subject or city", "တက္ကသိုလ်၊ ဘာသာရပ် (သို့) မြို့ ရှာပါ")}" aria-label="{t("Search", "ရှာရန်")}">'
+            f'<button class="btn" type="submit">{t("Search", "ရှာမယ်")}</button></form><div class="chips">'
+            + ''.join(f'<a href="{home}universities/?subject={k}">{x}</a>' for k, x in chips) + '</div></section>')
+
+
 # ---------------------------------------------------------------- read what we move off the old home pages
 old = {m: (D / ('my/' if m else '') / 'index.html').read_text() for m in (0, 1)}
 budget = {}
@@ -187,6 +282,7 @@ for m in (0, 1):
             f'<div class="actions"><a class="btn" href="{home}contact/#enquiry">{t("Free consultation", "အခမဲ့ ဆွေးနွေးမယ်")}</a>'
             f'<a class="btn outline" href="#countries">{t("Explore destinations", "နိုင်ငံရွေးမယ်")}</a></div></article></div>'
             f'<div class="trust"><section>{track_record(m)}<p class="trust-note"><a href="{home}about/#results">{t("See the universities →", "တက္ကသိုလ်များ ကြည့်ရန် →")}</a></p></section></div>'
+            f'<div class="light">{quick_search(m)}</div>'
             f'<section id="countries"><div class="row"><h2>{t("Where would you like to study?", "ဘယ်နိုင်ငံမှာ ပညာသင်ချင်လဲ")}</h2></div>{country_grid(m)}</section>'
             f'<div class="light"><section id="services"><h2>{t("How we help", "ဘယ်လို ကူညီပေးလဲ")}</h2>{services(m)}'
             f'<p class="more"><a href="{home}about/">{t("More about Abtrow →", "Abtrow အကြောင်း ပိုသိရန် →")}</a></p></section></div>'
@@ -209,10 +305,11 @@ for m in (0, 1):
         info = (t(f'{COUNT[k]} institutions · by subject, level and city', f'ကျောင်း {num(COUNT[k], 1)} ခု · ဘာသာရပ်၊ အဆင့်၊ မြို့အလိုက်') if COUNT[k]
                 else t('Country guide and visa links', 'နိုင်ငံလမ်းညွှန်နဲ့ ဗီဇာလင့်ခ်များ'))
         cards += f'<a href="{home}study-in-{k}/{finder_anchor(k)}"><img loading="lazy" alt="" src="/{j}.webp"><div><strong>{t(en, my)}</strong><span>{info}</span></div></a>'
-    body = (pagehead(t('Find a university', 'တက္ကသိုလ်ရှာမယ်'), t(f'Choose a country to search and compare {TOTAL_ROUND}+ institutions by subject, level and city.', f'နိုင်ငံတစ်ခုရွေးပြီး ကျောင်း {num(TOTAL_ROUND, 1)} ကျော်ကို ဘာသာရပ်၊ အဆင့်၊ မြို့အလိုက် ရှာဖွေ နှိုင်းယှဉ်ပါ။'))
-            + f'<main><section><div class="unis">{cards}</div></section></main>')
+    body = (pagehead(t('Find a university', 'တက္ကသိုလ်ရှာမယ်'), t(f'Search {len(DATA)} universities and colleges by name, subject, level and city, then open a profile or ask us about it.', f'တက္ကသိုလ်နဲ့ ကောလိပ် {num(len(DATA), 1)} ခုကို အမည်၊ ဘာသာရပ်၊ အဆင့်၊ မြို့အလိုက် ရှာပြီး အသေးစိတ်ကြည့်ပါ (သို့) ကျွန်ုပ်တို့ကို မေးပါ။'))
+            + f'<main><section id="search">{search_html(m)}</section>'
+            f'<div class="light"><section id="by-country"><h2>{t("Browse by country", "နိုင်ငံအလိုက် ကြည့်ရန်")}</h2><div class="unis">{cards}</div></section></div></main>')
     write(path, head(m, path, t('Find a university', 'တက္ကသိုလ်ရှာမယ်'), t(f'Search {TOTAL_ROUND}+ universities and colleges in 9 countries for Myanmar students.', f'မြန်မာကျောင်းသားများအတွက် နိုင်ငံ ၉ ခုမှ တက္ကသိုလ်နဲ့ ကောလိပ် {num(TOTAL_ROUND, 1)} ကျော်။'))
-          + header(m, path, lang_href_for(m, path)) + body + footer(m))
+          + header(m, path, lang_href_for(m, path)) + body + footer(m) + '<script src="/search.js" defer></script>')
 
     # Costs (the planner moved off the home page)
     path = home + 'costs/'

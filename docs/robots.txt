@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://abtrow.pages.dev/sitemap.xml
