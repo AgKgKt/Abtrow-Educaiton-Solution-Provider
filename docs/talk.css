@@ -86,6 +86,27 @@
 .ab-talk .ab-talk-send{align-self:stretch;padding:0 16px;border:0;border-radius:10px;background:#021438;color:#fff;font-weight:700;cursor:pointer}
 .ab-talk .ab-talk-send:disabled{opacity:.5;cursor:wait}
 .ab-talk-note{margin:0;padding:6px 12px 10px;font-size:.74rem;color:#6b7891;background:#fff}
+/* ---- question chips ---- */
+.ab-talk-chips{display:flex;flex-direction:column;align-items:flex-start;gap:6px;animation:ab-in .3s ease-out}
+.ab-talk-chips small{color:#6b7891;font-size:.78rem;margin-left:2px}
+.ab-talk .ab-talk-chip{max-width:100%;padding:7px 12px;border:1px solid #e3c27a;border-radius:999px;background:#fffaf0;color:#021438;font-size:.86rem;line-height:1.35;text-align:left;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.ab-talk .ab-talk-chip:hover{background:#ffda83;border-color:#ffca52;transform:translateX(2px)}
+/* ---- the student's plan ---- */
+.ab-talk-plan{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid #f0dca8;background:#fff8e6;font-size:.82rem}
+.ab-talk-plan[hidden]{display:none}
+.ab-talk-plan-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#3b4660}
+.ab-talk .ab-talk-plan-cta{flex:none;padding:6px 10px;border:0;border-radius:8px;background:#021438;color:#ffda83;font-weight:700;font-size:.8rem;cursor:pointer}
+.ab-talk-plan-card{padding:12px 14px;border:1px solid #f0dca8;border-radius:12px;background:#fff8e6;display:flex;flex-direction:column;gap:8px}
+.ab-talk-plan-card pre{margin:0;padding:8px 10px;border-radius:8px;background:#fff;font:inherit;font-size:.88rem;white-space:pre-wrap}
+.ab-talk-plan-card .ab-talk-contact{cursor:pointer;background:#fff;text-align:left}
+/* ---- teaser speech bubble above the robot ---- */
+.ab-talk-teaser{position:relative;width:min(270px,calc(100vw - 32px));margin:0 0 12px auto;padding:14px 16px 12px;border-radius:16px 16px 4px 16px;background:#fff;box-shadow:0 12px 32px #02143840;display:flex;flex-direction:column;align-items:flex-start;gap:6px;animation:ab-pop .35s cubic-bezier(.2,1.4,.4,1)}
+.ab-talk-teaser b{font-size:.95rem;padding-right:18px}
+.ab-talk-teaser span{font-size:.82rem;color:#4a5670}
+.ab-talk .ab-talk-teaser-x{position:absolute;top:6px;right:8px;width:24px;height:24px;padding:0;border:0;border-radius:6px;background:transparent;color:#6b7891;font-size:1.1rem;line-height:1;cursor:pointer}
+.ab-talk .ab-talk-teaser-x:hover{background:#f1f4f9}
+.ab-talk.open .ab-talk-teaser{display:none}
+@keyframes ab-pop{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
 @media (max-width:520px){
   .ab-talk{right:12px;bottom:12px}
   .ab-talk.open{left:12px;top:12px}

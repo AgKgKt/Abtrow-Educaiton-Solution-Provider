@@ -48,6 +48,22 @@
     restart: t('New chat', 'အသစ်စရန်'),
     humanIntro: t('Share your subject, qualification, budget and preferred intake. Please leave out passport and bank details.',
                   'သင်ယူလိုသည့်ဘာသာ၊ အရည်အချင်း၊ ဘတ်ဂျက်နဲ့ ဝင်ခွင့်ကာလ ပြောပြပါ။ ပတ်စ်ပို့နဲ့ ဘဏ်အချက်အလက် မထည့်ပါနဲ့။'),
+    popular: t('Popular questions', 'လူမေးများတဲ့မေးခွန်းများ'),
+    more: t('You might also ask', 'ဒါတွေလည်း မေးနိုင်ပါတယ်'),
+    plan: t('Your plan', 'သင့်အစီအစဉ်'),
+    planCta: t('Get free advice', 'အခမဲ့အကြံဉာဏ်ယူရန်'),
+    planIntro: t('Here is what you told Abtrow AI. Copy it and send it with the enquiry form or by phone, so our counsellors can start right away.',
+                 'Abtrow AI ကို ပြောပြထားတာတွေပါ။ ကူးယူပြီး စုံစမ်းဖောင် ဒါမှမဟုတ် ဖုန်းနဲ့ ပို့ပေးရင် အတိုင်ပင်ခံတွေ ချက်ချင်း စကူညီနိုင်ပါတယ်။'),
+    copy: t('Copy my details', 'အချက်အလက်ကူးယူရန်'),
+    copied: t('Copied ✓', 'ကူးယူပြီးပါပြီ ✓'),
+    teaserHi: t('Hi! Planning to study abroad?', 'မင်္ဂလာပါ။ နိုင်ငံခြားမှာ ပညာသင်ဖို့ စဉ်းစားနေလား။'),
+    teaserAsk: t('Ask me:', 'မေးကြည့်ပါ -'),
+    dismiss: t('Dismiss', 'ပိတ်ရန်'),
+    fields: {
+      destination: t('Destination', 'နိုင်ငံ'), level: t('Level', 'အဆင့်'), subject: t('Subject', 'ဘာသာရပ်'),
+      qualification: t('Qualification', 'ပညာအရည်အချင်း'), budget: t('Budget', 'ဘတ်ဂျက်'),
+      intake: t('Intake', 'ကျောင်းဝင်ချိန်'), english: t('English', 'အင်္ဂလိပ်စာ')
+    },
     call: t('Call', 'ဖုန်းဆက်ရန်'),
     formLabel: t('Enquiry form', 'စုံစမ်းမေးမြန်းရန်ဖောင်'),
     emailLabel: t('Email', 'အီးမေးလ်')
@@ -74,7 +90,11 @@
 
   /* ---------- state ---------- */
   var history = store('abtrow-ai-chat') || [];
+  var profile = store('abtrow-ai-profile') || {};   // what the student has told the bot (this browser tab only)
+  var seen = store('abtrow-ai-seen') || [];         // approved questions already shown or asked
+  var starters = [];
   var apiOk = null;
+  var PROFILE_ORDER = ['destination', 'level', 'subject', 'qualification', 'budget', 'intake', 'english'];
   var busy = false;
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -209,14 +229,69 @@
     return el('div', { class: 'ab-talk-contacts' }, items);
   }
 
+  /* ---------- the student's plan (collected by the AI from their own messages) ---------- */
+  function planItems() {
+    return PROFILE_ORDER.filter(function (k) { return profile[k]; });
+  }
+  function planText() {
+    return planItems().map(function (k) { return L.fields[k] + ': ' + profile[k]; }).join('\n');
+  }
+
+  function planCard() {
+    if (!planItems().length) return null;
+    var copyBtn = el('button', { type: 'button', class: 'ab-talk-contact', text: L.copy });
+    copyBtn.addEventListener('click', function () {
+      var done = function () { copyBtn.textContent = L.copied; };
+      if (navigator.clipboard) navigator.clipboard.writeText(planText()).then(done, function () {});
+    });
+    return el('div', { class: 'ab-talk-plan-card' }, [
+      el('b', { text: L.plan }),
+      el('p', { class: 'ab-talk-intro', text: L.planIntro }),
+      el('pre', { text: planText() }),
+      copyBtn
+    ]);
+  }
+
   function showHuman() {
     panel.innerHTML = '';
     panel.classList.remove('chat');
     panel.appendChild(header(L.humanTab, true));
-    panel.appendChild(el('div', { class: 'ab-talk-body' }, [el('p', { class: 'ab-talk-intro', text: L.humanIntro }), contactLinks()]));
+    panel.appendChild(el('div', { class: 'ab-talk-body' }, [planCard(), el('p', { class: 'ab-talk-intro', text: L.humanIntro }), contactLinks()]));
   }
 
-  var log, input, sendBtn;
+  var log, input, sendBtn, planBar;
+  function renderPlanBar() {
+    if (!planBar) return;
+    var items = planItems();
+    planBar.hidden = items.length < 2;
+    planBar.textContent = '';
+    if (planBar.hidden) return;
+    planBar.appendChild(el('span', { class: 'ab-talk-plan-text', text: '📋 ' + L.plan + ': ' + items.map(function (k) { return profile[k]; }).join(' · ') }));
+    planBar.appendChild(el('button', { type: 'button', class: 'ab-talk-plan-cta', onclick: showHuman, text: L.planCta }));
+  }
+
+  /* Tappable question chips. Clicking one asks it. */
+  function chips(list, title) {
+    clearChips();
+    list = (list || []).filter(function (s) { return s && s.q; });
+    if (!list.length) return;
+    var box = el('div', { class: 'ab-talk-chips' }, [el('small', { text: title })]);
+    list.forEach(function (s) {
+      box.appendChild(el('button', { type: 'button', class: 'ab-talk-chip', text: s.q, onclick: function () { ask(s.q, s.id); } }));
+    });
+    log.appendChild(box);
+    follow(box);
+  }
+  function clearChips() {
+    if (!log) return;
+    Array.prototype.forEach.call(log.querySelectorAll('.ab-talk-chips'), function (n) { n.remove(); });
+  }
+  function markSeen(id) {
+    if (!id || seen.indexOf(id) !== -1) return;
+    seen.push(id);
+    store('abtrow-ai-seen', seen.slice(-60));
+  }
+
   function showChat() {
     panel.innerHTML = '';
     panel.classList.add('chat');
@@ -224,16 +299,29 @@
     log = el('div', { class: 'ab-talk-log', 'aria-live': 'polite' });
     input = el('textarea', { rows: '2', maxlength: '800', placeholder: L.placeholder, 'aria-label': L.placeholder });
     sendBtn = el('button', { type: 'submit', class: 'ab-talk-send', text: L.send });
+    planBar = el('div', { class: 'ab-talk-plan', hidden: '' });
     var form = el('form', { class: 'ab-talk-form', onsubmit: function (e) { e.preventDefault(); send(); } }, [input, sendBtn]);
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); }
     });
     panel.appendChild(log);
+    panel.appendChild(planBar);
     panel.appendChild(form);
     panel.appendChild(el('p', { class: 'ab-talk-note', text: L.note }));
     bubble('assistant', L.hello);
     history.forEach(function (m) { bubble(m.role, m.content, m.sources, m.handoff); });
+    renderPlanBar();
+    var last = history[history.length - 1];
+    if (!history.length) chips(starters, L.popular);
+    else if (last && last.suggestions) chips(last.suggestions, L.more);
     input.focus();
+  }
+
+  function ask(q, id) {
+    if (busy) return;
+    markSeen(id);
+    input.value = q;
+    send();
   }
 
   /* ---------- message formatting: paragraphs, "- " lists, **bold**, links (DOM only, no innerHTML) ---------- */
@@ -330,9 +418,20 @@
   }
 
   function restart() {
-    history = [];
+    history = []; profile = {}; seen = [];
     store('abtrow-ai-chat', history);
+    store('abtrow-ai-profile', profile);
+    store('abtrow-ai-seen', seen);
     showChat();
+  }
+
+  function setProfile(p) {
+    if (!p || typeof p !== 'object') return;
+    PROFILE_ORDER.forEach(function (k) {
+      if (typeof p[k] === 'string' && p[k].trim()) profile[k] = p[k].trim().slice(0, 60);
+    });
+    store('abtrow-ai-profile', profile);
+    renderPlanBar();
   }
 
   function send() {
@@ -341,6 +440,7 @@
     var turns = history.filter(function (m) { return m.role === 'user'; }).length;
     if (turns >= MAX_TURNS) { bubble('assistant', L.limit, null, true); return; }
     input.value = '';
+    clearChips();
     history.push({ role: 'user', content: q });
     bubble('user', q);
     var wait = typingDots();
@@ -353,6 +453,8 @@
       body: JSON.stringify({
         lang: mm ? 'my' : 'en',
         page: location.pathname,
+        profile: profile,
+        seen: seen.slice(-60),
         messages: history.slice(-10).map(function (m) { return { role: m.role, content: m.content }; })
       })
     }).then(function (r) {
@@ -362,11 +464,17 @@
       });
     }).then(function (d) {
       wait.remove();
-      var m = { role: 'assistant', content: d.reply, sources: d.sources || [], handoff: !!d.handoff };
+      var m = { role: 'assistant', content: d.reply, sources: d.sources || [], handoff: !!d.handoff,
+                suggestions: (d.suggestions || []).slice(0, 3) };
       history.push(m);
       store('abtrow-ai-chat', history);
+      markSeen(d.matched);
       botMood('happy');
-      return bubble(m.role, m.content, m.sources, m.handoff, true);
+      return bubble(m.role, m.content, m.sources, m.handoff, true).then(function () {
+        setProfile(d.profile);
+        m.suggestions.forEach(function (s) { markSeen(s.id); });
+        chips(m.suggestions, L.more);
+      });
     }, function () {
       wait.remove();
       history.pop();
@@ -382,13 +490,52 @@
     panel.hidden = false;
     launcher.setAttribute('aria-expanded', 'true');
     root.classList.add('open');
+    hideTeaser(false);
     showMenu();
-    if (apiOk === null) {
-      fetch(API, { method: 'GET' }).then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (d) { apiOk = !!(d && d.ok); }).catch(function () { apiOk = false; })
-        .then(function () { if (apiOk === false && !panel.hidden && panel.querySelector('.ab-talk-choice')) showMenu(); });
-    }
+    checkApi().then(function () {
+      if (apiOk === false && !panel.hidden && panel.querySelector('.ab-talk-choice')) showMenu();
+    });
   }
+
+  var apiCheck = null;
+  function checkApi() {
+    if (!apiCheck) {
+      apiCheck = fetch(API + '?lang=' + (mm ? 'my' : 'en'), { method: 'GET' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { apiOk = !!(d && d.ok); starters = (d && d.starters) || []; })
+        .catch(function () { apiOk = false; });
+    }
+    return apiCheck;
+  }
+
+  /* ---------- teaser: after a short while the robot offers a popular question (once per visit) ---------- */
+  var teaser = null;
+  function showTeaser() {
+    if (store('abtrow-ai-teased') || !panel.hidden || history.length || !apiOk || !starters.length) return;
+    var pick = starters[Math.floor(Math.random() * Math.min(3, starters.length))];
+    var x = el('button', { type: 'button', class: 'ab-talk-teaser-x', 'aria-label': L.dismiss, text: '×',
+      onclick: function (e) { e.stopPropagation(); hideTeaser(true); } });
+    teaser = el('div', { class: 'ab-talk-teaser', role: 'status' }, [
+      x,
+      el('b', { text: L.teaserHi }),
+      el('span', { text: L.teaserAsk }),
+      el('button', { type: 'button', class: 'ab-talk-chip', text: pick.q, onclick: function () {
+        open(); showChat(); ask(pick.q, pick.id);
+      } })
+    ]);
+    root.insertBefore(teaser, launcher);
+    launchBot.classList.add('happy');
+    store('abtrow-ai-teased', true);
+  }
+  function hideTeaser(byUser) {
+    if (!teaser) return;
+    teaser.remove();
+    teaser = null;
+    launchBot.classList.remove('happy');
+    if (byUser) launcher.focus();
+  }
+  setTimeout(function () { checkApi().then(function () { setTimeout(showTeaser, 4000); }); }, 3000);
+
   function close() {
     panel.hidden = true;
     launcher.setAttribute('aria-expanded', 'false');
