@@ -7,7 +7,7 @@
     phone: '+959891118887',
     phoneLabel: '+95 9 891 118 887',
     email: 'ab4trow@gmail.com',
-    form: 'https://docs.google.com/forms/d/e/1FAIpQLSe1FFn11pQPsbmjucH_OSfwyMfJFQ-RCqFuWWo3_b0xaGpAJw/viewform',
+    form: '/contact/#enquiry',   // the site's own enquiry form (Myanmar pages use /my/contact/)
     facebook: 'https://www.facebook.com/profile.php?id=100057232518522',
     messenger: 'https://m.me/100057232518522',
     viber: 'viber://chat?number=%2B959891118887',
@@ -223,7 +223,7 @@
     add(CONTACT.messenger, 'Messenger', false, true);
     add(CONTACT.viber, 'Viber', false, true);
     add(CONTACT.telegram, 'Telegram', false, true);
-    add(CONTACT.form, L.formLabel, false, true);
+    add(CONTACT.form && (mm ? '/my' : '') + CONTACT.form, L.formLabel, false, false);
     add(CONTACT.email && 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('Abtrow website enquiry'), L.emailLabel + ' · ' + CONTACT.email);
     add(CONTACT.facebook, 'Facebook', false, true);
     return el('div', { class: 'ab-talk-contacts' }, items);
