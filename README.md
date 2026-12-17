@@ -36,6 +36,7 @@ Open http://127.0.0.1:8000/ and press Ctrl+C to stop. Use HTTP because folder li
 - docs/ contains the ready-to-serve site. All internal paths support a repository subfolder or domain root.
 - source/assets/ contains all scripts, stylesheets, photographs and logos.
 - source/ contains the original Python generators, structured university data, preparation stories and visa resources. Start with build.py for shared templates, finder.py for the build sequence, planner.py and assets/costs.js for the calculator, visa.json for official links, and journeys.txt and stories.py for the stories and Google Form destination.
+- functions/ and tools/ contain the optional Cloudflare chatbot and its build/link-check utilities. See ABTROW-AI-SETUP.md for setup; this export does not include a scheduled link-check workflow.
 - generate.py runs the generators in a temporary folder, adapts paths, validates the result and replaces docs. It preserves docs/CNAME. Back up any manual edits first. Always edit source files for lasting changes.
 - verify.py checks local HTML references, fragments and CSS asset paths. It does not contact external sites.
 

@@ -1,8 +1,8 @@
-"""Check every external link on the site. Run weekly by .github/workflows/check-links.yml.
+"""Check every external link on the site.
 
     python3 tools/check_links.py            # from the project folder (docs/ must exist)
 
-Exits with an error (and GitHub emails you) if any link is broken.
+Exits with an error if any link is broken.
 """
 import concurrent.futures, pathlib, re, sys, urllib.error, urllib.request
 
