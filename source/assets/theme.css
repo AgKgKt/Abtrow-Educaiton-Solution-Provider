@@ -1,0 +1,128 @@
+/* Abtrow light theme (Dec 2026). Loaded last on every page.
+   White surfaces, navy text, logo gold as the only accent, one font family (Noto Sans + Noto Sans Myanmar), tighter spacing. */
+:root{
+  --ink:#0b1b33;--navy:#021438;--muted:#4a5a72;--line:#e3e9f1;
+  --pale:#f5f8fc;--pale2:#eef4fb;
+  --gold:#ffda83;--gold-btn:#f6c453;--gold-text:#9a6c0c;--gold-soft:#fff6df;--gold-line:#f2d58c;
+  --font:"Noto Sans","Noto Sans Myanmar",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+/* one font for every letter */
+html,body,*{font-family:var(--font)!important}
+body{color:var(--ink);background:#fff;line-height:1.65}
+h1,h2,h3,h4,.card span{font-family:var(--font)!important;color:var(--navy);font-weight:700;letter-spacing:-.015em}
+h1{font-size:clamp(2rem,3.6vw,2.75rem)!important;line-height:1.2!important;margin:12px 0 14px}
+h2{font-size:clamp(1.5rem,2.3vw,1.95rem)!important;line-height:1.3!important;margin:0 0 16px!important}
+h3{font-size:1.12rem!important;line-height:1.4!important}
+html[lang=my] h1{font-size:clamp(1.7rem,3vw,2.3rem)!important;line-height:1.7!important}
+html[lang=my] h2{font-size:clamp(1.35rem,2vw,1.7rem)!important;line-height:1.75!important}
+html[lang=my] h3{line-height:1.8!important}
+b,.hero b{color:var(--gold-text)!important;font-weight:700}
+a{color:inherit}
+section a:not(.card,.btn,.chip,.tile),.more a,.trust-note a{color:var(--gold-text)}
+/* tighter spacing */
+section,aside{padding:40px 0}
+.grid{gap:16px!important}
+.card{aspect-ratio:1.9!important}
+.card:after{background:linear-gradient(transparent 45%,#000000a6)!important}
+.card span{color:#fff!important;font-size:1.45rem!important;font-weight:700}
+@media(max-width:680px){section,aside{padding:28px 0}}
+
+/* buttons */
+.btn,button.btn{background:var(--gold-btn)!important;color:var(--navy)!important;font-weight:700;border-radius:10px}
+.btn:hover{background:#efb52f!important}
+.outline,.btn.outline{background:#fff!important;border:1.5px solid var(--navy)!important;color:var(--navy)!important}
+.filters button{background:#fff;color:var(--navy)}
+.filters .on{background:var(--gold-btn)!important;color:var(--navy)!important;border-color:var(--gold-btn)!important}
+
+/* header: white */
+header.top{background:#fff!important;color:var(--navy)!important;box-shadow:0 1px 0 var(--line)!important}
+header.top .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+header.top .logo img{width:46px!important;height:46px!important}
+header.top .logo strong{display:block;font-size:1.15rem;letter-spacing:.06em;color:var(--navy);line-height:1.1}
+header.top .logo small{display:block;font-size:.72rem;color:var(--gold-text);font-weight:600;letter-spacing:.02em}
+header.top .menu a{color:var(--ink)!important;font-weight:500}
+header.top .menu a:hover{color:var(--gold-text)!important}
+header.top .menu a[aria-current]{color:var(--gold-text)!important;border-color:var(--gold-btn)!important}
+header.top .lang{color:var(--navy)!important;border-left-color:var(--line)!important}
+header.top .burger{background:var(--pale2)!important;color:var(--navy)!important}
+@media(max-width:1060px){header.top .menu{background:#fff!important;box-shadow:0 14px 24px #0214381f!important;border-top:1px solid var(--line)}
+  header.top .menu a{border-bottom:1px solid var(--line)!important}}
+
+/* home hero: light, photo on the right */
+.hero{background:var(--pale)!important;color:var(--ink)!important}
+.hero:after{background:linear-gradient(90deg,var(--pale) 36%,#f5f8fcee 43%,transparent 66%)!important}
+.hero article h1{color:var(--navy)!important}
+.hero article p{color:var(--muted)!important}
+.hero .tag,.tag{color:var(--gold-text)!important}
+@media(max-width:680px){.hero:after{background:linear-gradient(transparent 150px,var(--pale) 300px)!important}}
+
+/* page titles (About, Contact, Costs …) */
+.pagehead{background:var(--pale)!important;color:var(--ink)!important;border-bottom:1px solid var(--line)}
+.pagehead h1{color:var(--navy)!important}.pagehead p{color:var(--muted)!important}
+.pagehead section{padding:34px 0 30px}
+
+/* country page photo headers: white wash instead of navy */
+.sky{color:var(--ink)!important}
+.sky h1{color:var(--navy)!important}.sky p{color:var(--muted)!important}
+.sky a{color:var(--gold-text)!important}.sky .credit,.sky .credit a{color:#5b6b82!important}
+.sky section{padding-block:40px!important}
+.uk:not(.de) .sky{background-image:linear-gradient(90deg,#fff 6%,#fffffff2 38%,#ffffff1a 72%),url(./0.webp)!important}
+.de:not(.vn) .sky{background-image:linear-gradient(90deg,#fff 6%,#fffffff2 38%,#ffffff1a 72%),url(./1.webp)!important}
+.magyar .sky{background-image:linear-gradient(90deg,#fff 6%,#fffffff2 38%,#ffffff1a 72%),url(./2.webp)!important}
+.sg .sky{background-image:linear-gradient(90deg,#fff 6%,#fffffff2 38%,#ffffff1a 72%),url(./4.webp)!important}
+.vn:not(.sg):not(.magyar):not(.ab) .sky{background-image:linear-gradient(90deg,#fff 6%,#fffffff2 38%,#ffffff1a 72%),url(./5.webp)!important}
+.ab.new-zealand .sky{background-image:linear-gradient(90deg,#fff 6%,#fffffff2 38%,#ffffff1a 72%),url(./6.webp)!important}
+.ab.malaysia .sky{background-image:linear-gradient(90deg,#fff 6%,#fffffff2 38%,#ffffff1a 72%),url(./7.webp)!important}
+.ab.canada .sky{background-image:linear-gradient(90deg,#fff 6%,#fffffff2 38%,#ffffff1a 72%),url(./8.webp)!important}
+@media(max-width:1100px){
+  .sky{background-blend-mode:normal}
+  .uk:not(.de) .sky{background-image:linear-gradient(#ffffffd9,#fffffff2),url(./0.webp)!important}
+  .de:not(.vn) .sky{background-image:linear-gradient(#ffffffd9,#fffffff2),url(./1.webp)!important}
+  .magyar .sky{background-image:linear-gradient(#ffffffd9,#fffffff2),url(./2.webp)!important}
+  .sg .sky{background-image:linear-gradient(#ffffffd9,#fffffff2),url(./4.webp)!important}
+  .vn:not(.sg):not(.magyar):not(.ab) .sky{background-image:linear-gradient(#ffffffd9,#fffffff2),url(./5.webp)!important}
+  .ab.new-zealand .sky{background-image:linear-gradient(#ffffffd9,#fffffff2),url(./6.webp)!important}
+  .ab.malaysia .sky{background-image:linear-gradient(#ffffffd9,#fffffff2),url(./7.webp)!important}
+  .ab.canada .sky{background-image:linear-gradient(#ffffffd9,#fffffff2),url(./8.webp)!important}}
+
+/* dark boxes inside pages → pale */
+.ab .facts>div,#budget .balance,.stories #choose{background:var(--pale2)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.ab .facts>div *,#budget .balance *,.stories #choose *{color:inherit}
+.ab .facts>div strong,#budget .balance strong,.stories #choose h2{color:var(--navy)!important}
+.uk .uni .actions .btn,.magyar #schools .btn{background:var(--gold-btn)!important;color:var(--navy)!important}
+.vn .steps li:before,.steps3 .n,.bus,.rgroup h3 span{background:var(--gold-soft)!important;color:var(--navy)!important;border:1px solid var(--gold-line)}
+.visit-map:not(.on):after{background:#ffffffee!important;color:var(--navy)!important;border:1px solid var(--line)}
+
+/* footer: light */
+footer.foot{background:var(--pale)!important;color:var(--muted)!important;border-top:1px solid var(--line)}
+footer.foot .band{background:var(--gold-soft)!important;border-bottom:1px solid var(--gold-line)}
+footer.foot .band h2{color:var(--navy)!important}footer.foot .band p{color:var(--muted)!important}
+footer.foot .chip{background:#fff!important;color:var(--navy)!important;border:1px solid var(--line)!important}
+footer.foot h3{color:var(--navy)!important;font-size:.85rem!important;letter-spacing:.06em;text-transform:uppercase}
+footer.foot a{color:var(--ink)!important}footer.foot a:hover{color:var(--gold-text)!important}
+footer.foot strong{color:var(--navy)}
+footer.foot .legal{color:#6b7a90!important;border-top-color:var(--line)!important}
+footer.foot .cols img{width:52px!important;height:52px!important}
+
+/* mobile contact bar: white */
+.dock{background:#fff!important;border-top:1px solid var(--line)!important;box-shadow:0 -6px 18px #0214380f}
+.dock a{background:var(--pale2)!important;color:var(--navy)!important}
+.dock a.call{background:var(--gold-btn)!important;color:var(--navy)!important}
+
+/* Abtrow AI chat panel */
+.ab-talk-head{background:#fff!important;color:var(--navy)!important;border-bottom:1px solid var(--line)}
+.ab-talk-msg.me{background:var(--gold-soft)!important;color:var(--navy)!important;border-color:var(--gold-line)!important}
+.ab-talk .ab-talk-send,.ab-talk .ab-talk-plan-cta{background:var(--gold-btn)!important;color:var(--navy)!important}
+.ab-talk-num{background:var(--gold-soft)!important;color:var(--navy)!important}
+
+/* home hero: text never runs over the photo */
+.hero article p{max-width:min(46%,520px)!important}
+@media(max-width:1100px){
+  .hero img{width:100%!important;height:340px!important;object-position:center 30%!important}
+  .hero:after{background:linear-gradient(transparent 170px,var(--pale) 340px)!important}
+  .hero article{padding:300px 0 36px!important}
+  .hero article p{max-width:640px!important}}
+@media(max-width:680px){
+  .hero img{height:280px!important}
+  .hero:after{background:linear-gradient(transparent 130px,var(--pale) 280px)!important}
+  .hero article{padding:240px 0 32px!important}}

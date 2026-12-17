@@ -48,7 +48,7 @@ def header(m, path, lang_href):
     def current(slug):
         return inner.startswith(slug) or (slug == 'destinations/' and inner.startswith('study-in-'))
     menu = ''.join(f'<a href="{home}{s}"{" aria-current=page" if current(s) else ""}>{n}</a>' for s, n in items)
-    return (f'<header class="top"><nav><a class="logo" href="{home}"><img src="/logo.jpg" alt="Abtrow Education"></a>'
+    return (f'<header class="top"><nav><a class="logo" href="{home}"><img src="/logo-mark.png" alt="" width="46" height="46"><span><strong>ABTROW</strong><small>A Better Tomorrow</small></span></a>'
             f'<div class="menu" id="menu">{menu}</div><a class="lang" href="{lang_href}">{t("မြန်မာ", "English")}</a>'
             f'<a class="btn" href="{home}contact/#enquiry">{t("Free consultation", "အခမဲ့ ဆွေးနွေးမယ်")}</a>'
             f'<button class="burger" aria-controls="menu" aria-expanded="false" aria-label="{t("Menu", "မီနူး")}">☰</button></nav></header>')
@@ -65,7 +65,7 @@ def footer(m):
             f'<p>{t("Tell us your subject, latest grades, budget and start date. There is no payment at the enquiry stage. Please don’t send passport or bank details.", "ဘာသာရပ်၊ နောက်ဆုံးအမှတ်၊ ဘတ်ဂျက်နဲ့ စတက်လိုတဲ့အချိန်ကို ပြောပြပါ။ စုံစမ်းမေးမြန်းချိန်မှာ ငွေပေးစရာ မလိုပါ။ ပတ်စပို့နဲ့ ဘဏ်အချက်အလက် မပို့ပါနဲ့။")}</p></div>'
             f'<div class="actions"><a class="btn" href="{home}contact/#enquiry">{t("Free consultation", "အခမဲ့ ဆွေးနွေးမယ်")}</a>'
             f'<a class="chip" href="{MESSENGER}">Messenger</a><a class="chip" href="{VIBER}">Viber</a><a class="chip" href="tel:{PHONE}">{PHONE_LABEL}</a></div></section></div>'
-            f'<section class="cols"><div><img src="/logo.jpg" alt="" width="64" height="64"><p><strong>Abtrow Education</strong><br>A Better Tomorrow</p>'
+            f'<section class="cols"><div><img src="/logo-mark.png" alt="" width="52" height="52"><p><strong>Abtrow Education</strong><br>A Better Tomorrow</p>'
             f'<p>{visit.ADDRESS[m]}</p><a href="{home}contact/#visit">{t("Map &amp; bus directions →", "မြေပုံနဲ့ ဘတ်စ်ကား လမ်းညွှန် →")}</a></div>'
             f'<div><h3>{t("Destinations", "နိုင်ငံများ")}</h3>{dests}</div><div><h3>Abtrow</h3>{site}</div>'
             f'<div><h3>{t("Contact", "ဆက်သွယ်ရန်")}</h3><a href="tel:{PHONE}">{PHONE_LABEL}</a><a href="{MESSENGER}">Messenger</a>'
@@ -199,7 +199,7 @@ def build_dataset():
             programmes = [unescape(x).strip() for x in strip_tags(progs.group(1)).split(' · ')] if progs else []
             text = ' ' + re.sub(r'[^a-z]+', ' ', ' '.join(programmes).lower()) + ' '
             subjects = {SUBJECT_TAGS[tg] for tg in tags if tg in SUBJECT_TAGS}
-            subjects |= {key for key, _, _, words in SUBJECTS
+            subjects |= set() if subjects else {key for key, _, _, words in SUBJECTS
                          if any((f' {w[:-1]} ' in text or f' {w[:-1]}s ' in text) if w.endswith('.') else f' {w}' in text for w in words.split())}
             path = link.group(1)
             rows.append({'id': f'{k}/{path.rstrip("/").split("/")[-1]}', 'name': unescape(strip_tags(link.group(2))), 'country': k,
@@ -429,6 +429,11 @@ for page in D.rglob('index.html'):
     if css not in s:
         s = s.replace('<body>', css + '<body>', 1)
         s = s.replace('</body>', '<script src="/site.js" defer></script></body>') if '</body>' in s else s + '<script src="/site.js" defer></script>'
+    theme = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap">'
+             '<link rel="stylesheet" href="/theme.css">')
+    if '/theme.css' not in s:  # light theme loads last, after every page stylesheet
+        s = s.replace('<body>', theme + '<body>', 1)
     scheme = '<meta name="color-scheme" content="only light">'
     if scheme not in s:  # stop phones in dark mode from auto-darkening the page (navy text vanished on black)
         s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + scheme, 1)
