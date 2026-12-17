@@ -65,6 +65,27 @@ function describeProfile(p) {
   return parts.length ? parts.join('; ') : 'nothing yet';
 }
 
+/* Fixed facts we can read from the student's own words without the AI: destination and study level. */
+const DEST_WORDS = [
+  ['UK', /\b(uk|united kingdom|britain|england)\b|ယူကေ|အင်္ဂလန်/i], ['Germany', /\bgerman(y)?\b|ဂျာမနီ/i],
+  ['Hungary', /\bhungar(y|ian)\b|ဟန်ဂေရီ/i], ['Singapore', /\bsingapore\b|စင်ကာပူ/i],
+  ['Vietnam', /\bviet ?nam(ese)?\b|ဗီယက်နမ်/i], ['Thailand', /\b(thailand|thai)\b|ထိုင်း/i],
+  ['New Zealand', /\bnew zealand\b|နယူးဇီလန်/i],
+];
+const LEVEL_WORDS = [
+  ["Master's", /\b(master'?s?|msc|mba|ma|postgraduate|pg)\b|မဟာ/i], ['PhD', /\b(phd|doctorate)\b|ပါရဂူ/i],
+  ["Bachelor's", /\b(bachelor'?s?|bsc|ba|undergraduate|ug|degree)\b|ဘွဲ့ကြို/i], ['Foundation', /\bfoundation\b/i],
+  ['Diploma', /\b(diploma|hnd)\b|ဒီပလိုမာ/i],
+];
+function detectProfile(text) {
+  const out = {};
+  const d = DEST_WORDS.filter(([, re]) => re.test(text));
+  if (d.length === 1) out.destination = d[0][0];
+  const l = LEVEL_WORDS.find(([, re]) => re.test(text));
+  if (l) out.level = l[0];
+  return out;
+}
+
 function takeProfile(reply) {
   const found = {};
   const text = reply.replace(/\[\[profile:([^\]]*)\]\]/gi, (_, body) => {
@@ -341,7 +362,8 @@ export async function onRequestPost({ request, env }) {
   const lang = body.lang === 'my' ? 'my' : 'en';
   const page = typeof body.page === 'string' ? body.page.slice(0, 200) : '';
 
-  const profile = cleanProfile(body.profile);
+  const lastUser = [...messages].reverse().find((m) => m.role === 'user');
+  const profile = { ...cleanProfile(body.profile), ...detectProfile(lastUser ? lastUser.content : '') };
   const seenIds = Array.isArray(body.seen) ? body.seen.filter((s) => typeof s === 'string').slice(-60) : [];
 
   let kb;
@@ -374,6 +396,7 @@ export async function onRequestPost({ request, env }) {
       { role: 'system', content: `Approved Abtrow answers (use only if one fits the question):\n\n${approvedText}` },
       { role: 'system', content: `What we know about this student: ${describeProfile(profile)}.` },
       ...messages,
+      { role: 'system', content: 'Reminder: follow rule 13 (at most one short question for a missing detail) and rule 14 (end with [[profile: ...]] if the student stated details such as subject, qualification, budget, intake or English score).' },
     ],
   };
 
