@@ -145,3 +145,16 @@ details.fold>.fold-body{padding:0 24px 22px}
 @media(max-width:760px){.steps3,.principles{grid-template-columns:1fr}.home .hero article p{max-width:100%}}
 @media(max-width:560px){.tools,.summary section,.unis{grid-template-columns:1fr}.trust section{gap:14px}}
 @media(max-width:680px){#countries .grid{grid-template-columns:1fr 1fr;gap:12px}#countries .card{aspect-ratio:1.15;border-radius:12px}#countries .card span{font-size:1.25rem;left:14px;bottom:12px}html[lang=my] #countries .card span{font-size:1.05rem}#countries .card span small{font-size:.72rem}}
+
+/* track record, track record and universities (About + home) */
+.trust-note{grid-column:1/-1;margin:0;font-size:.95rem}.trust-note a{text-decoration:underline;color:#886011;font-weight:600}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.rgroup{border:1px solid #dbe3ee;border-radius:14px;padding:18px 22px;background:#fff}
+.rgroup h3{font:normal 1.3rem/1.4 Georgia,serif;margin:0 0 10px;display:flex;justify-content:space-between;gap:10px}
+.rgroup h3 span{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:17px;background:#021438;color:#ffda83;font:bold .95rem Arial,sans-serif;padding:0 8px}
+.rgroup ul{list-style:none;margin:0;padding:0}
+.rgroup li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #eef2f7;font-size:.95rem}
+.rgroup li:first-child{border-top:0}.rgroup li span{color:#4a5f80;white-space:nowrap}
+html[lang=my] .rgroup h3{font-size:1.1rem;line-height:1.8}
+.note{color:#4a5f80;font-size:.9rem;max-width:860px;margin-top:16px}
+@media(max-width:760px){.results{grid-template-columns:1fr}}

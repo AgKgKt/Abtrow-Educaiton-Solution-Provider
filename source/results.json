@@ -1,0 +1,11 @@
+{
+ "_about": "Universities Abtrow has worked with (student applications), by country. Checked 2026-12-17. Public data only: no student details, offer types or counts.",
+ "countries": [
+  {"en": "United Kingdom", "my": "ယူကေ", "unis": ["Aston University London", "Birmingham City University", "International College Portsmouth", "Middlesex University", "ONCAMPUS Aston", "University of Birmingham", "University of Chester", "University of Portsmouth"]},
+  {"en": "New Zealand", "my": "နယူးဇီလန်", "unis": ["Massey University", "Massey University College", "University of Waikato"]},
+  {"en": "Germany", "my": "ဂျာမနီ", "unis": ["Gisma University of Applied Sciences", "SRH Heidelberg"]},
+  {"en": "Ireland", "my": "အိုင်ယာလန်", "unis": ["University of Galway"]},
+  {"en": "Czech Republic", "my": "ချက်သမ္မတနိုင်ငံ", "unis": ["Czech Technical University in Prague"]},
+  {"en": "Hungary", "my": "ဟန်ဂေရီ", "unis": ["University of Debrecen"]}
+ ]
+}

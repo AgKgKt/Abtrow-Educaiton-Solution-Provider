@@ -70,7 +70,8 @@ def footer(m):
             f'<div><h3>{t("Destinations", "နိုင်ငံများ")}</h3>{dests}</div><div><h3>Abtrow</h3>{site}</div>'
             f'<div><h3>{t("Contact", "ဆက်သွယ်ရန်")}</h3><a href="tel:{PHONE}">{PHONE_LABEL}</a><a href="{MESSENGER}">Messenger</a>'
             f'<a href="{VIBER}">Viber</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{FACEBOOK}">Facebook</a></div></section>'
-            f'<p class="legal">© {date.today().year} Abtrow Education</p></footer>'
+            f'<p class="legal">© {date.today().year} {CO_NAME}. {t("All rights reserved.", "မူပိုင်ခွင့် ရယူထားပါသည်။")} '
+            f'{t("Established 2023", "၂၀၂၃ တွင် တည်ထောင်")}</p></footer>'
             f'<nav class="dock" aria-label="{t("Contact Abtrow", "Abtrow ကို ဆက်သွယ်ရန်")}"><a href="{MESSENGER}">Messenger</a><a href="{VIBER}">Viber</a>'
             f'<a class="call" href="tel:{PHONE}">{t("Call", "ဖုန်းဆက်ရန်")}</a></nav>')
 
@@ -129,6 +130,31 @@ def services(m):
     return '<div class="steps3">' + ''.join(f'<div><span class="n">{num(i + 1, m)}</span><h3>{h}</h3><p>{p}</p></div>' for i, (h, p) in enumerate(rows)) + '</div>'
 
 
+# ---------------------------------------------------------------- company facts and admission results (results.json)
+R = __import__('json').load(open('results.json', encoding='utf8'))
+N_UNIS = sum(len(c['unis']) for c in R['countries'])
+N_CTRY = len(R['countries'])
+CO_NAME = 'ABTROW COMPANY LIMITED'
+
+
+def track_record(m):
+    """Headline numbers (home strip + About): years, universities, countries only."""
+    t = make_t(m)
+    items = [(t('3+ years', '၃ နှစ်ကျော်'), t('Helping students since 2023', '၂၀၂၃ ကတည်းက ကူညီပေးလာ')),
+             (num(N_UNIS, m), t('Universities we have worked with', 'အတူလုပ်ဆောင်ခဲ့တဲ့ တက္ကသိုလ်')),
+             (num(N_CTRY, m), t('Countries we have worked with', 'အတူလုပ်ဆောင်ခဲ့တဲ့ နိုင်ငံ')),
+             (t('No fee to ask', 'မေးမြန်းခ မရှိ'), t('No payment at the enquiry stage', 'စုံစမ်းမေးမြန်းချိန်မှာ ငွေမပေးရပါ'))]
+    return ''.join(f'<div><strong>{a}</strong><span>{b}</span></div>' for a, b in items)
+
+
+def results_html(m):
+    t = make_t(m)
+    return '<div class="results">' + ''.join(
+        f'<div class="rgroup"><h3>{t(c["en"], c["my"])} <span>{num(len(c["unis"]), m)}</span></h3><ul>'
+        + ''.join(f'<li><strong>{escape(u)}</strong></li>' for u in c['unis']) + '</ul></div>'
+        for c in R['countries']) + '</div>'
+
+
 # ---------------------------------------------------------------- read what we move off the old home pages
 old = {m: (D / ('my/' if m else '') / 'index.html').read_text() for m in (0, 1)}
 budget = {}
@@ -160,7 +186,7 @@ for m in (0, 1):
             f'<p>{t("Compare universities in 9 countries, plan your budget and apply with a Yangon team that explains every step in Burmese.", "နိုင်ငံ ၉ ခုက တက္ကသိုလ်တွေကို နှိုင်းယှဉ်ပါ၊ ဘတ်ဂျက်တွက်ပါ၊ အဆင့်တိုင်းကို မြန်မာလို ရှင်းပြပေးမယ့် ရန်ကုန်အဖွဲ့နဲ့ လျှောက်ပါ။")}</p>'
             f'<div class="actions"><a class="btn" href="{home}contact/#enquiry">{t("Free consultation", "အခမဲ့ ဆွေးနွေးမယ်")}</a>'
             f'<a class="btn outline" href="#countries">{t("Explore destinations", "နိုင်ငံရွေးမယ်")}</a></div></article></div>'
-            '<div class="trust"><section>' + ''.join(f'<div><strong>{a}</strong><span>{b}</span></div>' for a, b in trust) + '</section></div>'
+            f'<div class="trust"><section>{track_record(m)}<p class="trust-note"><a href="{home}about/#results">{t("See the universities →", "တက္ကသိုလ်များ ကြည့်ရန် →")}</a></p></section></div>'
             f'<section id="countries"><div class="row"><h2>{t("Where would you like to study?", "ဘယ်နိုင်ငံမှာ ပညာသင်ချင်လဲ")}</h2></div>{country_grid(m)}</section>'
             f'<div class="light"><section id="services"><h2>{t("How we help", "ဘယ်လို ကူညီပေးလဲ")}</h2>{services(m)}'
             f'<p class="more"><a href="{home}about/">{t("More about Abtrow →", "Abtrow အကြောင်း ပိုသိရန် →")}</a></p></section></div>'
@@ -203,13 +229,16 @@ for m in (0, 1):
         (t('Official sources', 'တရားဝင် ရင်းမြစ်များ'), t('Fees, deadlines and visa steps on this site link to the university or government page they come from.', 'ဒီဆိုက်ပေါ်က ကြေး၊ နောက်ဆုံးရက်နဲ့ ဗီဇာအဆင့်တွေကို တက္ကသိုလ် (သို့) အစိုးရ စာမျက်နှာနဲ့ ချိတ်ထားပါတယ်။')),
         (t('Costs in writing', 'ကုန်ကျစရိတ်ကို စာနဲ့'), t('There is no payment at the enquiry stage. Before you commit, we give you our service fee, deposits, university charges and refund terms in writing.', 'စုံစမ်းမေးမြန်းချိန်မှာ ငွေပေးစရာ မလိုပါ။ မဆုံးဖြတ်ခင် ဝန်ဆောင်ခ၊ စပေါ်ငွေ၊ တက္ကသိုလ်ကြေးနဲ့ ငွေပြန်အမ်းစည်းကမ်းတွေကို စာနဲ့ ပေးပါတယ်။')),
         (t('Your documents stay private', 'ကိုယ်ရေးအချက်အလက် လုံခြုံရေး'), t('Please don’t send passport or bank details through chat or this website. We will tell you when and how to share documents.', 'ပတ်စပို့နဲ့ ဘဏ်အချက်အလက်တွေကို chat (သို့) ဒီဝက်ဘ်ဆိုက်ကနေ မပို့ပါနဲ့။ စာရွက်စာတမ်း ဘယ်အချိန် ဘယ်လိုပို့ရမလဲ ပြောပြပေးပါမယ်။'))]
-    body = (pagehead(t('About Abtrow', 'Abtrow အကြောင်း'), t('A study-abroad consultancy in Thaketa, Yangon. Abtrow stands for “A Better Tomorrow”.', 'ရန်ကုန်၊ သာကေတမြို့နယ်က နိုင်ငံခြားပညာသင် အတိုင်ပင်ခံလုပ်ငန်း။ Abtrow ဆိုတာ “A Better Tomorrow” ပါ။'))
-            + f'<main><section class="lead"><p>{t("We help Myanmar students and families choose a course, apply to universities abroad and get ready to leave. We work in Burmese and English, and we compare options across nine countries so you can see the whole picture before you decide.", "မြန်မာကျောင်းသားတွေနဲ့ မိသားစုတွေကို သင်တန်းရွေးချယ်ခြင်း၊ နိုင်ငံခြားတက္ကသိုလ် လျှောက်ထားခြင်းနဲ့ ခရီးထွက်ဖို့ ပြင်ဆင်ခြင်းမှာ ကူညီပေးပါတယ်။ မြန်မာ / အင်္ဂလိပ် နှစ်ဘာသာနဲ့ ဆောင်ရွက်ပြီး နိုင်ငံ ၉ ခုက ရွေးချယ်စရာတွေကို နှိုင်းယှဉ်ပြလို့ မဆုံးဖြတ်ခင် အပြည့်အစုံ မြင်နိုင်ပါတယ်။")}</p></section>'
+    body = (pagehead(t('About ABTROW', 'ABTROW အကြောင်း'), t('A Better Tomorrow: an international education consultancy in Yangon, established in 2023.', 'A Better Tomorrow · ၂၀၂၃ ခုနှစ်မှ စတင်ခဲ့တဲ့ ရန်ကုန်က နိုင်ငံတကာ ပညာရေး အတိုင်ပင်ခံလုပ်ငန်း။'))
+            + f'<main><section class="lead"><p>{t("Established in 2023, ABTROW is an international education consultancy helping Myanmar students pursue higher education abroad. From university selection and applications to visa preparation and pre-departure support, we guide students towards a better tomorrow.", "၂၀၂၃ ခုနှစ်မှာ တည်ထောင်ခဲ့တဲ့ ABTROW ဟာ မြန်မာကျောင်းသားတွေ နိုင်ငံခြားမှာ အဆင့်မြင့်ပညာ ဆက်လက်သင်ယူနိုင်ဖို့ ကူညီပေးတဲ့ နိုင်ငံတကာ ပညာရေး အတိုင်ပင်ခံလုပ်ငန်း ဖြစ်ပါတယ်။ တက္ကသိုလ်ရွေးချယ်ခြင်း၊ လျှောက်ထားခြင်းကနေ ဗီဇာပြင်ဆင်ခြင်းနဲ့ ခရီးမထွက်မီ အကူအညီအထိ ပိုကောင်းတဲ့ မနက်ဖြန်ဆီ လမ်းပြပေးပါတယ်။")}</p></section>'
+            f'<div class="trust"><section>{track_record(m)}</section></div>'
+            f'<section id="results"><h2>{t("Universities we have worked with", "အတူလုပ်ဆောင်ခဲ့တဲ့ တက္ကသိုလ်များ")}</h2><p>{t(f"{N_UNIS} universities in {N_CTRY} countries where we have supported our students’ applications.", f"ကျောင်းသားတွေရဲ့ လျှောက်လွှာကို ကူညီပေးခဲ့တဲ့ နိုင်ငံ {num(N_CTRY, 1)} ခုက တက္ကသိုလ် {num(N_UNIS, 1)} ခု။")}</p>{results_html(m)}</section>'
             f'<div class="light"><section id="services"><h2>{t("What we do", "ကျွန်ုပ်တို့ ဘာလုပ်ပေးလဲ")}</h2>{services(m)}</section></div>'
             f'<section id="principles"><h2>{t("How we work", "ကျွန်ုပ်တို့ရဲ့ လုပ်ငန်းစဉ်")}</h2><div class="principles">'
             + ''.join(f'<div><h3>{h}</h3><p>{p}</p></div>' for h, p in principles)
-            + f'</div></section><div class="light"><section id="office"><h2>{t("Our office", "ရုံးလိပ်စာ")}</h2><p class="visit-addr"><strong>Abtrow Education</strong><br>{visit.ADDRESS[m]}</p>'
-            f'<div class="actions"><a class="btn" href="{home}contact/#visit">{t("Map and directions", "မြေပုံနဲ့ လမ်းညွှန်")}</a><a href="{home}contact/">{t("All contact options →", "ဆက်သွယ်နိုင်တဲ့ နည်းလမ်းအားလုံး →")}</a></div></section></div></main>')
+            + f'</div></section>'
+            f'<section id="office"><h2>{t("Our office", "ရုံးလိပ်စာ")}</h2><p class="visit-addr"><strong>{CO_NAME}</strong><br>{visit.ADDRESS[m]}</p>'
+            f'<div class="actions"><a class="btn" href="{home}contact/#visit">{t("Map and directions", "မြေပုံနဲ့ လမ်းညွှန်")}</a><a href="{home}contact/">{t("All contact options →", "ဆက်သွယ်နိုင်တဲ့ နည်းလမ်းအားလုံး →")}</a></div></section></main>')
     write(path, head(m, path, t('About Abtrow', 'Abtrow အကြောင်း'), t('Abtrow Education is a study-abroad consultancy in Thaketa, Yangon, helping Myanmar students choose, apply and prepare.', 'Abtrow Education သည် ရန်ကုန်၊ သာကေတရှိ နိုင်ငံခြားပညာသင် အတိုင်ပင်ခံလုပ်ငန်းဖြစ်ပါတယ်။'))
           + header(m, path, lang_href_for(m, path)) + body + footer(m))
 
