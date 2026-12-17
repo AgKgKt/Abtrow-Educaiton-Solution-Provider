@@ -52,7 +52,18 @@
         if (!j.ok) throw new Error(j.error || 'failed');
         f.reset(); st.className = 'status ok'; st.textContent = f.dataset.ok;
       })
-      .catch(function () { st.className = 'status err'; st.innerHTML = f.dataset.err; })
+      .catch(function () {
+        // never lose the enquiry: offer the same details as a ready-made email
+        var lines = [];
+        ['name', 'contact', 'email', 'destination', 'level', 'start', 'message'].forEach(function (k) {
+          var el = f.elements[k]; if (!el || !el.value) return;
+          var label = el.closest('label') ? el.closest('label').firstChild.textContent.replace('*', '').trim() : k;
+          lines.push(label + ': ' + (el.tagName === 'SELECT' ? el.options[el.selectedIndex].text : el.value));
+        });
+        var mail = 'mailto:ab4trow@gmail.com?subject=' + encodeURIComponent('Website enquiry: ' + (data.name || '')) + '&body=' + encodeURIComponent(lines.join('\n'));
+        st.className = 'status err';
+        st.innerHTML = f.dataset.err + '<br><a class="btn" style="margin-top:10px;text-decoration:none" href="' + mail + '">' + f.dataset.mail + '</a>';
+      })
       .then(function () { btn.disabled = false; });
   });
 })();

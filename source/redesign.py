@@ -224,7 +224,7 @@ for m in (0, 1):
     err = t(f'Sorry, it didn’t send. Please message us on <a href="{MESSENGER}">Messenger</a> or <a href="{VIBER}">Viber</a>, or call <a href="tel:{PHONE}">{PHONE_LABEL}</a>.',
             f'တောင်းပန်ပါတယ်၊ မပို့နိုင်ပါ။ <a href="{MESSENGER}">Messenger</a> (သို့) <a href="{VIBER}">Viber</a> ကနေ ပို့ပါ၊ (သို့) <a href="tel:{PHONE}">{PHONE_LABEL}</a> ကို ဖုန်းဆက်ပါ။')
     form = (f'<form class="enquiry" id="enquiry-form" novalidate data-sending="{t("Sending…", "ပို့နေပါတယ်…")}" '
-            f'data-ok="{t("Thank you! Your enquiry has been sent. A counsellor will contact you soon.", "ကျေးဇူးတင်ပါတယ်။ စုံစမ်းမှု ပို့ပြီးပါပြီ။ အတိုင်ပင်ခံက မကြာခင် ဆက်သွယ်ပေးပါမယ်။")}" data-err="{escape(err, quote=True)}">'
+            f'data-ok="{t("Thank you! Your enquiry has been sent. A counsellor will contact you soon.", "ကျေးဇူးတင်ပါတယ်။ စုံစမ်းမှု ပို့ပြီးပါပြီ။ အတိုင်ပင်ခံက မကြာခင် ဆက်သွယ်ပေးပါမယ်။")}" data-err="{escape(err, quote=True)}" data-mail="{t("Send these details by email", "ဒီအချက်အလက်တွေကို အီးမေးလ်နဲ့ ပို့မယ်")}">'
             f'<label>{t("Name", "အမည်")} *<input name="name" required maxlength="80" autocomplete="name"></label>'
             f'<label>{t("Phone or Viber number", "ဖုန်း (သို့) Viber နံပါတ်")} *<input name="contact" required maxlength="40" inputmode="tel" autocomplete="tel"></label>'
             f'<label>{t("Email (optional)", "အီးမေးလ် (မထည့်လည်းရ)")}<input name="email" type="email" maxlength="100" autocomplete="email"></label>'
