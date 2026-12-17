@@ -1,0 +1,619 @@
+{
+ "refs": {
+  "visa": "https://www.gov.uk/guidance/visa-brake-changes-to-the-uk-visa-system",
+  "reg": "https://www.gov.uk/government/publications/register-of-licensed-sponsors-students",
+  "csv": "https://assets.publishing.service.gov.uk/media/6b22531c963d6bb841d0c8b1/SP_-_Student_and_Child_Student_Web_Register_-_2026-12-16.csv",
+  "bnu": "https://www.gov.uk/government/news/buckinghamshire-new-universitys-student-sponsor-licence-revoked",
+  "policy": "https://www.gov.uk/government/news/universities-face-ban-on-international-students-over-visa-abuse",
+  "action": "https://www.gov.uk/government/publications/student-sponsor-guidance/student-sponsor-compliance-accessible",
+  "green": "https://www.gre.ac.uk/articles/public-relations/greenwich-and-kent-universities-complete-super-university-merger",
+  "paper": "https://www.tandfonline.com/doi/full/10.1080/13538322.2023.2235732",
+  "placement": "https://researchportal.bath.ac.uk/en/publications/the-impact-of-placements-on-the-academic-performance-of-uk-and-in/",
+  "cug": "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings?tabletype=full-table",
+  "guardian": "https://www.theguardian.com/education/ng-interactive/2026/sep/12/the-guardian-university-guide-2027-the-rankings",
+  "kef": "https://www.ukri.org/what-we-do/supporting-collaboration/supporting-collaboration-research-england/knowledge-exchange-framework/"
+ },
+ "p": [
+  {
+   "name": "Abertay University",
+   "site": "https://www.abertay.ac.uk/",
+   "city": "Dundee",
+   "nation": "Scotland",
+   "top": "",
+   "urls": [
+    "",
+    "",
+    "https://www.abertay.ac.uk/course-search/undergraduate/computer-games-technology",
+    "https://www.abertay.ac.uk/course-search/postgraduate-taught/professional-masters-in-games-development",
+    "https://www.abertay.ac.uk/study-apply/how-to-apply/how-to-apply-postgraduate-research/",
+    "https://www.abertay.ac.uk/academic-faculties-and-graduate-school/faculty-of-design-informatics-and-business/dare-academy/"
+   ],
+   "cug": 105,
+   "guardian": 65,
+   "region": [
+    "scotland",
+    13,
+    14,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/scotland?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "Birmingham City University",
+   "site": "https://www.bcu.ac.uk/",
+   "city": "Birmingham",
+   "nation": "England",
+   "top": "Computing",
+   "urls": [
+    "https://bcuic.bcu.ac.uk/study/undergraduate/",
+    "https://www.bcu.ac.uk/courses/computing-top-up-bsc-hons-2027-28",
+    "https://www.bcu.ac.uk/courses/jewellery-and-objects-ba-hons-2027-28",
+    "https://www.bcu.ac.uk/courses/jewellery-and-related-products-ma-2026-27",
+    "https://www.bcu.ac.uk/courses/ctn-research-degrees-phd-2027-28",
+    "https://www.bcu.ac.uk/subject-areas/jewellery/working-in-industry"
+   ],
+   "cug": 95,
+   "guardian": 109,
+   "region": [
+    "west midlands",
+    8,
+    11,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/west-midlands?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "Buckinghamshire New University",
+   "site": "https://www.bucks.ac.uk/",
+   "city": "High Wycombe",
+   "nation": "England",
+   "top": "",
+   "urls": [
+    "",
+    "",
+    "https://www.bucks.ac.uk/sites/default/files/2026-04/BSc%20%28Hons%29%20Aviation%20Management%20Programme%20Specification_0.pdf#page=5",
+    "",
+    "",
+    "https://www.bucks.ac.uk/sites/default/files/2026-04/BSc%20%28Hons%29%20Aviation%20Management%20Programme%20Specification_0.pdf#page=5"
+   ],
+   "cug": 120,
+   "guardian": 70,
+   "region": [
+    "south east england",
+    15,
+    16,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/south-east-england?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "Coventry University",
+   "site": "https://www.coventry.ac.uk/",
+   "city": "Coventry · London",
+   "nation": "England",
+   "top": "International Relations and Global Security",
+   "urls": [
+    "https://www.coventry.ac.uk/study-at-coventry/undergraduate-study/foundation-study/",
+    "https://www.coventry.ac.uk/course-structure/ug/top-up/international-relations-and-global-security-ba-hons-top-up/?term=2027-28",
+    "https://www.coventry.ac.uk/course-structure/ug/eec/automotive-engineering-mengbeng-hons/?term=2026-27",
+    "https://www.coventry.ac.uk/course-structure/pg/ees/automotive-engineering-msc/",
+    "https://www.coventry.ac.uk/research/research-opportunities/research-students/research-degrees/?Page=1",
+    "https://www.coventry.ac.uk/research/areas-of-research/centre-for-future-transport-and-cities/our-facilities/centre-for-connected-autonomous-automotive-research/"
+   ],
+   "cug": 57,
+   "guardian": 96,
+   "region": [
+    "west midlands",
+    6,
+    11,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/west-midlands?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "London Metropolitan University",
+   "site": "https://www.londonmet.ac.uk/",
+   "city": "London",
+   "nation": "England",
+   "top": "Health and Social Care",
+   "urls": [
+    "https://isc.londonmet.ac.uk/our-programmes/international-foundation-programme/",
+    "https://www.londonmet.ac.uk/courses/undergraduate/health-and-social-care-top-up---bsc-hons/",
+    "https://intranet.londonmet.ac.uk/courses/undergraduate/architecture-including-foundation-year---ba-hons/",
+    "https://www.londonmet.ac.uk/schools/art-architecture-and-design/",
+    "https://www.londonmet.ac.uk/courses/postgraduate/doctor-of-philosophy---mphil--phd/",
+    "https://scdm.londonmet.ac.uk/research/centres-groups-and-units/the-centre-for-urban-and-built-ecologies/architecture-of-rapid-change-and-scarce-resources/"
+   ],
+   "cug": 129,
+   "guardian": 67,
+   "region": [
+    "london",
+    20,
+    20,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/london?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "London South Bank University",
+   "site": "https://www.lsbu.ac.uk/",
+   "city": "London",
+   "nation": "England",
+   "top": "Electrical and Electronic Engineering",
+   "urls": [
+    "https://www.lsbu.ac.uk/study/course-finder/accounting-and-finance-with-foundation-year-ft",
+    "https://www.lsbu.ac.uk/study/course-finder/electrical-and-electronic-engineering-top-up",
+    "https://www.lsbu.ac.uk/study/course-finder/beng-hons-civil-engineering",
+    "https://www.lsbu.ac.uk/study/course-finder/advanced-engineering",
+    "https://www.lsbu.ac.uk/study/postgraduate/research-degrees",
+    "https://www.lsbu.ac.uk/research/centres-groups/civil-building-services-engineering"
+   ],
+   "cug": 112,
+   "guardian": 83,
+   "region": [
+    "london",
+    16,
+    20,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/london?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "Queen’s University Belfast",
+   "site": "https://www.qub.ac.uk/",
+   "city": "Belfast",
+   "nation": "Northern Ireland",
+   "top": "Health Studies · registered professionals",
+   "urls": [
+    "https://www.qub.ac.uk/Study/Download-a-Prospectus/international-prospectus-2026.pdf#page=20",
+    "https://meet.qub.ac.uk/schools/SchoolofNursingandMidwifery/Study/ContinuingProfessionalDevelopment/DegreeProgrammes/courses/BScHonsinHealthStudies.html",
+    "https://www.qub.ac.uk/courses/undergraduate/biomedical-science-bsc-b940/",
+    "https://www.qub.ac.uk/courses/postgraduate-taught/cancer-medicine-mscres/",
+    "https://www.qub.ac.uk/Study/postgraduate/research-degrees/degree-types/",
+    "https://www.qub.ac.uk/research-centres/PMC/"
+   ],
+   "cug": 23,
+   "guardian": 43,
+   "region": [
+    "northern ireland",
+    1,
+    2,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/northern-ireland?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "Regent's University London",
+   "site": "https://www.regents.ac.uk/",
+   "city": "London",
+   "nation": "England",
+   "top": "",
+   "urls": [
+    "https://www.regents.ac.uk/foundation/business/ba-hons-international-business-with-foundation",
+    "",
+    "https://www.regents.ac.uk/undergraduate/fashion",
+    "https://www.regents.ac.uk/postgraduate/business-management/ma-luxury-brand-management-new-model",
+    "https://www.regents.ac.uk/sites/default/files/2025-08/Academic%20Regulations%202025-26%20-%20Assessment%20and%20Course%20Regulations.pdf#page=1",
+    "https://www.regents.ac.uk/undergraduate/fashion"
+   ],
+   "cug": 0,
+   "guardian": 0,
+   "region": null
+  },
+  {
+   "name": "St Clare’s, Oxford",
+   "site": "https://www.stclares.ac.uk/ic-ufp",
+   "city": "Oxford",
+   "nation": "England",
+   "top": "",
+   "urls": [
+    "https://www.stclares.ac.uk/ic-ufp",
+    "",
+    "",
+    "",
+    "",
+    "https://www.stclares.ac.uk/ic-ufp"
+   ],
+   "cug": 0,
+   "guardian": 0,
+   "region": null
+  },
+  {
+   "name": "University of Greenwich",
+   "site": "https://www.gre.ac.uk/",
+   "city": "London · Medway",
+   "nation": "England",
+   "top": "Business Studies",
+   "urls": [
+    "https://www.gre.ac.uk/undergraduate-courses/engsci/biology-bsc-hons-ext/2026",
+    "https://www.gre.ac.uk/undergraduate-courses/business-school/business-studies-ba-hons-top-up",
+    "https://w3.gre.ac.uk/undergraduate-courses/engsci/human-nutrition-bsc-hons.html",
+    "https://www.gre.ac.uk/postgraduate-courses/engsci/food-innovation-with-industrial-practice-msc/2026",
+    "https://www.gre.ac.uk/postgraduate-courses/eduhea/mphil-phd-human-sciences",
+    "https://www.gre.ac.uk/postgraduate-courses/engsci/food-innovation-with-industrial-practice-msc"
+   ],
+   "cug": "102=",
+   "guardian": 103,
+   "region": [
+    "london",
+    15,
+    20,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/london?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "University of Reading",
+   "site": "https://www.reading.ac.uk/",
+   "city": "Reading",
+   "nation": "England",
+   "top": "",
+   "urls": [
+    "https://www.reading.ac.uk/global-academy/international-foundation-pathways/international-foundation-year",
+    "",
+    "https://www.reading.ac.uk/ready-to-study/study/subject-area/meteorology-and-climate-ug/bsc-meteorology-and-climate",
+    "https://www.reading.ac.uk/meteorology/masters/masters-courses",
+    "https://www.reading.ac.uk/meteorology/phd/department-life-for-phd-students",
+    "https://research.reading.ac.uk/meteorology/research/opportunities/research-placements-2/"
+   ],
+   "cug": 43,
+   "guardian": 55,
+   "region": null
+  },
+  {
+   "name": "University of Winchester",
+   "site": "https://winchester.ac.uk/",
+   "city": "Winchester",
+   "nation": "England",
+   "top": "Top-up courses",
+   "urls": [
+    "https://winchester.ac.uk/study/foundation-year/What-is-a-Foundation-Year-/",
+    "https://www.winchester.ac.uk/study/Top-up-Degrees/",
+    "https://www.winchester.ac.uk/study/undergraduate/Courses/BA-Hons-Education/",
+    "https://www.winchester.ac.uk/study/postgraduate/courses/ma-education/",
+    "https://winchester.ac.uk/study/research-degrees/Courses/MPhilPhD-Research/",
+    "https://winchester.ac.uk/research/Our-impactful-research/Research-in-Education-and-the-Arts/Research-Centres-and-Institutes-in-Education-and-the-Arts/create/"
+   ],
+   "cug": 97,
+   "guardian": 106,
+   "region": [
+    "south east england",
+    12,
+    16,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/south-east-england?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "University of Aberdeen",
+   "site": "https://www.abdn.ac.uk/",
+   "city": "Aberdeen",
+   "nation": "Scotland",
+   "top": "",
+   "urls": [
+    "https://www.aberdeen-isc.ac.uk/programmes/undergraduate-pathways/undergraduate-foundation-programme",
+    "",
+    "https://www.abdn.ac.uk/study/documents/Engineering%20Undergraduate%20Guide%202024%20DIGITAL.pdf#page=12",
+    "https://www.abdn.ac.uk/media/site/research/documents/Energy-Masters-Prospectus.pdf#page=56",
+    "https://www.abdn.ac.uk/staffnet/documents/academic-quality-handbook/Code%20of%20Practice%20Postgraduate%20Research%20Students.pdf#page=8",
+    "https://www.abdn.ac.uk/research/documents/CET%20Brochure%202023_WEB.pdf#page=6"
+   ],
+   "cug": 32,
+   "guardian": 50,
+   "region": [
+    "scotland",
+    6,
+    14,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/scotland?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "Aberystwyth University",
+   "site": "https://www.aber.ac.uk/en/",
+   "city": "Aberystwyth",
+   "nation": "Wales",
+   "top": "International Business Finance",
+   "urls": [
+    "https://www.aber.ac.uk/en/international-english/courses/international-foundation-programme/",
+    "https://courses.aber.ac.uk/undergraduate/international-business-finance/",
+    "https://www.aber.ac.uk/en/dges/prospective/undergraduates/",
+    "https://www.aber.ac.uk/en/dges/prospective/postgraduate/",
+    "https://www.aber.ac.uk/en/study-with-us/pg-studies/study-options/phd/",
+    "https://www.aber.ac.uk/en/dges/research/cultural-and-historical-geography-research-group/"
+   ],
+   "cug": 56,
+   "guardian": 98,
+   "region": [
+    "wales",
+    4,
+    8,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/wales?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "University of Bedfordshire",
+   "site": "https://www.beds.ac.uk/",
+   "city": "Luton · Bedford",
+   "nation": "England",
+   "top": "Business Management with Human Resource Management",
+   "urls": [
+    "https://www.beds.ac.uk/courses/bedfordshire-international-foundation-year-edu/",
+    "https://www.beds.ac.uk/courses/business-management-with-human-resource-management-top-up",
+    "https://www.beds.ac.uk/courses/Adult-Nursing-BSc/",
+    "https://www.beds.ac.uk/ihwr/ihr-phd-school/phd-opportunities/msc-public-health/",
+    "https://www.beds.ac.uk/howtoapply/departments/ees/research/students",
+    "https://www.beds.ac.uk/ihwr/ihwr-projects/"
+   ],
+   "cug": 106,
+   "guardian": 90,
+   "region": [
+    "east of england",
+    7,
+    8,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/east-of-england?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "University of Brighton",
+   "site": "https://www.brighton.ac.uk/index.aspx",
+   "city": "Brighton",
+   "nation": "England",
+   "top": "Business Management",
+   "urls": [
+    "https://www.brighton.ac.uk/courses/study/Design-Engineering-BEng-Hons-with-integrated-foundation-year.aspx",
+    "https://www.brighton.ac.uk/courses/study/business-management-bsc-hons-top-up-degree.aspx",
+    "https://www.brighton.ac.uk/studying-here/subject-areas/architecture-technology-engineering/architecture-and-design/index.aspx",
+    "https://www.brighton.ac.uk/courses/study/games-art-and-design-ma.aspx",
+    "https://www.brighton.ac.uk/research/postgraduate-research-degrees/index.aspx",
+    "https://www.brighton.ac.uk/courses/study/product-design-bsc-hons.aspx"
+   ],
+   "cug": 104,
+   "guardian": 117,
+   "region": [
+    "south east england",
+    13,
+    16,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/south-east-england?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "University of Chester",
+   "site": "https://www.chester.ac.uk/",
+   "city": "Chester",
+   "nation": "England",
+   "top": "Business Management and Administration · Level 6",
+   "urls": [
+    "https://www.chester.ac.uk/study/foundation-years/",
+    "https://www.chester.ac.uk/study/course-search/business-management-and-administration-ba-hons-level-6-only/",
+    "https://www.chester.ac.uk/study/course-search/?level=Undergraduate",
+    "https://www.chester.ac.uk/study/postgraduate/health-and-social-care/",
+    "https://www.chester.ac.uk/study/how-to-apply/applying-for-mphil-or-phd/",
+    "https://www.chester.ac.uk/research/research-and-knowledge-exchange-institutes-rkeis/institute-of-health-and-wellbeing/"
+   ],
+   "cug": 78,
+   "guardian": 61,
+   "region": [
+    "north west england",
+    8,
+    12,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/north-west-england?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "University of the West of Scotland",
+   "site": "https://www.uws.ac.uk/",
+   "city": "Paisley · London",
+   "nation": "Scotland",
+   "top": "Business & Sustainability · New College Lanarkshire",
+   "urls": [
+    "https://psmd.uws.ac.uk/UWS/Programme-Specifications/Undergraduate/Business-and-Creative-Industries/BA%20%28Hons%29%20International%20Business%20Pathways%20with%20Foundation%20-%20Programme%20Specification%2025-26.pdf#page=1",
+    "https://www.uws.ac.uk/study/undergraduate/undergraduate-course-search/business-and-sustainability-new-college-lanarkshire",
+    "https://www.uws.ac.uk/study/undergraduate/undergraduate-course-search/mechanical-engineering/",
+    "https://www.uws.ac.uk/study/postgraduate/subject-areas/study-engineering-at-uws/",
+    "https://www.uws.ac.uk/study/research-degrees/admissions-application/postgraduate-research-application-guide/",
+    "https://www.uws.ac.uk/study/research-degrees/study-options/engineering"
+   ],
+   "cug": 128,
+   "guardian": 123,
+   "region": [
+    "scotland",
+    14,
+    14,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/scotland?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "University of Portsmouth",
+   "site": "https://www.port.ac.uk/",
+   "city": "Portsmouth · London",
+   "nation": "England",
+   "top": "Accounting and Finance · London",
+   "urls": [
+    "https://www.port.ac.uk/news-events-and-blogs/blogs/study-and-student-life/what-is-a-foundation-year",
+    "https://london.port.ac.uk/study/courses/undergraduate/bsc-hons-accounting-and-finance-top-up",
+    "https://www.port.ac.uk/study/courses/undergraduate/bsc-mphys-physics-astrophysics-and-cosmology",
+    "https://www.port.ac.uk/study/courses/postgraduate-taught/msc-data-analytics",
+    "https://www.port.ac.uk/study/courses/postgraduate-research/cosmology-and-astrophysics-postgraduate-research-degrees",
+    "https://www.port.ac.uk/research/institute-of-cosmology-and-gravitation"
+   ],
+   "cug": "50=",
+   "guardian": 36,
+   "region": [
+    "south east england",
+    7,
+    16,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/south-east-england?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "UWE Bristol",
+   "site": "https://www.uwe.ac.uk/",
+   "city": "Bristol",
+   "nation": "England",
+   "top": "Banking and Finance",
+   "urls": [
+    "https://courses.uwe.ac.uk/N11F/2027/international-business-with-foundation-year",
+    "https://courses.uwe.ac.uk/N310/banking-and-finance-top-up",
+    "https://courses.uwe.ac.uk/H671/robotics",
+    "https://courses.uwe.ac.uk/H67B1",
+    "https://www.uwe.ac.uk/research/postgraduate-research-study/studentships",
+    "https://www.uwe.ac.uk/life/campus-and-facilities/bristol-robotics-laboratory"
+   ],
+   "cug": 74,
+   "guardian": 45,
+   "region": [
+    "south west england",
+    7,
+    13,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/south-west-england?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "Falmouth University",
+   "site": "https://www.falmouth.ac.uk/",
+   "city": "Falmouth",
+   "nation": "England",
+   "top": "Photography · online",
+   "urls": [
+    "https://www.falmouth.ac.uk/study/student-funding/scholarships-international-students/falmouth-foundation-awards",
+    "https://www.falmouth.ac.uk/study/online/undergraduate/photography-top-up-ba-online",
+    "https://www.falmouth.ac.uk/study/undergraduate/computing-for-games",
+    "https://www.falmouth.ac.uk/courses/postgraduate",
+    "https://www.falmouth.ac.uk/research/phd-mphil",
+    "https://www.falmouth.ac.uk/news/esports-graduate-secures-placement-global-car-brand"
+   ],
+   "cug": 65,
+   "guardian": 81,
+   "region": [
+    "south west england",
+    4,
+    13,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/south-west-england?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "University for the Creative Arts",
+   "site": "https://www.uca.ac.uk/",
+   "city": "Canterbury · Epsom · Farnham",
+   "nation": "England",
+   "top": "Business and Management",
+   "urls": [
+    "https://www.uca.ac.uk/study/levels-of-study/integrated-foundation/",
+    "https://www.uca.ac.uk/study/courses/ba-business-management-top-up/",
+    "https://www.uca.ac.uk/study/levels-of-study/undergraduate/fashion/",
+    "https://www.uca.ac.uk/study/levels-of-study/postgraduate/fashion/",
+    "https://www.uca.ac.uk/study/courses/mphil-phd/",
+    "https://www.theagency.uca.ac.uk/study/courses/ba-fashion-business-management/"
+   ],
+   "cug": 85,
+   "guardian": 73,
+   "region": [
+    "south east england",
+    10,
+    16,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/south-east-england?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "University College Birmingham",
+   "site": "https://www.ucb.ac.uk/",
+   "city": "Birmingham",
+   "nation": "England",
+   "top": "Top-up courses",
+   "urls": [
+    "https://www.ucb.ac.uk/university/undergraduate/foundation-courses/",
+    "https://www.ucb.ac.uk/university/undergraduate/top-up-courses/",
+    "https://www.ucb.ac.uk/university/undergraduate/courses/culinary-arts-management-ba-hons-fda",
+    "https://www.ucb.ac.uk/university/postgraduate/courses/hospitality-with-tourism-management-msc-pgdip/",
+    "",
+    "https://www.ucb.ac.uk/about-us/industry-links/"
+   ],
+   "cug": 0,
+   "guardian": 0,
+   "region": null
+  },
+  {
+   "name": "University of East London",
+   "site": "https://uel.ac.uk/",
+   "city": "London",
+   "nation": "England",
+   "top": "Top-up degrees",
+   "urls": [
+    "https://www.uel.ac.uk/study/undergraduate/foundation-year",
+    "https://www.uel.ac.uk/study/top-up-degrees",
+    "https://www.uel.ac.uk/undergraduate/courses/bsc-hons-sport-exercise-science",
+    "https://www.uel.ac.uk/sport-postgraduate-study",
+    "https://www.uel.ac.uk/study/postgraduate/how-apply-phd-research-degree-uel",
+    "https://www.uel.ac.uk/our-research/research-school-health-sport-bioscience/applied-sport-exercise-sciences-research-group-assrg"
+   ],
+   "cug": 96,
+   "guardian": 37,
+   "region": [
+    "london",
+    14,
+    20,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/london?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "University of Roehampton",
+   "site": "https://www.roehampton.ac.uk/",
+   "city": "London",
+   "nation": "England",
+   "top": "Business Management",
+   "urls": [
+    "https://www.roehampton.ac.uk/study/academic-areas/continuing-education/international-pathways/international-foundation-pathways/",
+    "https://www.roehampton.ac.uk/study/undergraduate-courses/business-management-top-up/",
+    "https://www.roehampton.ac.uk/study/undergraduate-courses/psychology-clinical-and-mental-health/",
+    "https://www.roehampton.ac.uk/study/postgraduate-taught-courses/psychology-conversion/",
+    "https://www.roehampton.ac.uk/study/academic-areas/graduate-school/research-degrees/",
+    "https://www.roehampton.ac.uk/research/research-and-knowledge-exchange-centres/"
+   ],
+   "cug": 123,
+   "guardian": 108,
+   "region": [
+    "london",
+    19,
+    20,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/london?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "University of Hertfordshire",
+   "site": "https://www.herts.ac.uk/",
+   "city": "Hatfield",
+   "nation": "England",
+   "top": "Computer Science · online",
+   "urls": [
+    "https://www.herts.ac.uk/courses/undergraduate/ba-hons-international-business-with-foundation-year",
+    "https://www.herts.ac.uk/courses/undergraduate/bsc-hons-computer-science-top-up-online",
+    "https://www.herts.ac.uk/courses/undergraduate/beng-aerospace-engineering",
+    "https://www.herts.ac.uk/courses/postgraduate-masters/msc-aerospace-engineering",
+    "https://www.herts.ac.uk/research/groups-and-units/mathematics-and-mathematical-physics/research-degrees-and-studentships",
+    "https://www.herts.ac.uk/courses/postgraduate-masters/aerospace-engineering-with-extended-professional-practice"
+   ],
+   "cug": 70,
+   "guardian": 37,
+   "region": [
+    "east of england",
+    6,
+    8,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/east-of-england?tabletype=full-table"
+   ]
+  },
+  {
+   "name": "Aston University London",
+   "site": "https://www.aston.ac.uk/london/courses",
+   "city": "London",
+   "nation": "England",
+   "top": "Global Business and Management",
+   "urls": [
+    "",
+    "https://www.aston.ac.uk/london/study/courses/global-business-and-management-top-bsc",
+    "",
+    "https://www.aston.ac.uk/london/courses",
+    "",
+    "https://www.aston.ac.uk/london/study/employability"
+   ],
+   "cug": 52,
+   "guardian": 71,
+   "region": [
+    "west midlands",
+    4,
+    11,
+    "https://www.thecompleteuniversityguide.co.uk/league-tables/rankings/west-midlands?tabletype=full-table"
+   ]
+  }
+ ]
+}

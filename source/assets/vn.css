@@ -1,0 +1,6 @@
+.vn .sky{background-image:linear-gradient(90deg,#021438 3%,#021438df 43%,#02143855),url(/5.webp)}
+.vn .steps{list-style:none;padding:0;counter-reset:steps;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:20px 28px;margin:28px 0}
+.vn .steps li{counter-increment:steps;border-top:1px solid #ccd7e5;padding:18px 0 0 46px;position:relative}
+.vn .steps li:before{content:counter(steps);position:absolute;left:0;top:16px;border-radius:50%;background:#092956;color:white;font:600 16px/32px Arial;width:32px;text-align:center}
+.vn .steps p{margin:8px 0}.vn .guides{margin-bottom:48px}.vn .guides p{margin-bottom:0}.vn #schools .uni h3{line-height:1.32}
+@media(max-width:650px){.vn .sky{background-image:linear-gradient(#021438c9,#021438d9),url(/5.webp)}}

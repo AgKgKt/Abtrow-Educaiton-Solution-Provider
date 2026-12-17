@@ -1,0 +1,14 @@
+.hu.magyar .sky{background-image:linear-gradient(90deg,#021438 5%,#021438df 45%,#02143855),url(/2.webp)}
+.magyar #schools h3 a{background:none;padding:0}
+.magyar #schools .btn{background:#021e49;color:white;padding:10px 14px}
+.magyar #schools .extra{display:none}
+.magyar #results{padding-top:40px}
+.magyar #schools .uni .actions{margin-top:auto}
+.magyar #filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+.magyar #aid{flex:none}.magyar .quick{margin:20px auto}
+.magyar section.quick{padding-block:0}
+.magyar .course div,.magyar .course h3{overflow-wrap:anywhere}
+.magyar .course h3:lang(my),.magyar #funding h3:lang(my){line-height:1.95}
+.magyar #schools,.magyar #results,.magyar #courses,.magyar #funding{scroll-margin-top:90px}
+@media(max-width:960px){.magyar #filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.magyar #filters{grid-template-columns:1fr}.hu.magyar .sky{background-image:linear-gradient(#021438bb,#021438ef),url(/2.webp)}.magyar .row h3{margin:0}.magyar .uni h3{font-size:1.48rem}}
