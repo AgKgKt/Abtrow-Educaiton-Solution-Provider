@@ -185,3 +185,8 @@ html[lang=my] .rgroup h3{font-size:1.1rem;line-height:1.8}
 .quick .chips a:hover{border-color:#f2b928}
 @media(max-width:1000px){.ulist{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.ulist{grid-template-columns:1fr}.ufilters select{min-width:0;width:100%}.ufilters label{flex:1 1 45%}.ubox{flex-direction:column}}
+
+/* light-only: keep phones in dark mode from auto-darkening the site */
+:root{color-scheme:only light}html,body{background:#fff;color:#021438}
+/* the mobile contact bar is a <nav>: undo the header nav rules (width, height, first-link margin) */
+.dock{width:auto;height:auto;margin:0}.dock a:first-child{margin-right:0}

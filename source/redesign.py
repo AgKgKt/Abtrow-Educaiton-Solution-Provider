@@ -429,6 +429,9 @@ for page in D.rglob('index.html'):
     if css not in s:
         s = s.replace('<body>', css + '<body>', 1)
         s = s.replace('</body>', '<script src="/site.js" defer></script></body>') if '</body>' in s else s + '<script src="/site.js" defer></script>'
+    scheme = '<meta name="color-scheme" content="only light">'
+    if scheme not in s:  # stop phones in dark mode from auto-darkening the page (navy text vanished on black)
+        s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + scheme, 1)
     page.write_text(s)
 
 sm = D / 'sitemap.xml'
