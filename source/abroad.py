@@ -11,6 +11,7 @@ import json, re
 base = 'https://pages.invalid'
 DATA = json.load(open('abroad.json', encoding='utf8'))
 IMG = {'new-zealand': 6, 'malaysia': 7, 'canada': 8}
+CREDITS = json.load(open('photo-credits.json', encoding='utf8'))
 NAME_MY = {'new-zealand': 'နယူးဇီလန်', 'malaysia': 'မလေးရှား', 'canada': 'ကနေဒါ'}
 DIGITS = str.maketrans('0123456789', '၀၁၂၃၄၅၆၇၈၉')
 LEVELS = ['Pathway', 'Associate', 'Diploma', 'UG', 'PG']
@@ -139,7 +140,9 @@ for key, c in DATA.items():
                 f'<main class="hu uk de vn ab {key}">{content}</main>{foot}')
 
         def hero(back, label, h, sub):
-            return f'<div class="sky"><section>{a(back, label)}<h1>{esc(h)}</h1><p>{esc(sub)}</p></section></div>'
+            cr = CREDITS[str(IMG[key])]
+            credit = f'<small class="credit">{t("Photo", "ဓာတ်ပုံ")}: {esc(cr["title"].rstrip(" 0123456789"))} · {esc(cr["artist"])} · <a href="{cr["page"]}" rel="noopener">{cr["license"]}</a></small>'
+            return f'<div class="sky"><section>{a(back, label)}<h1>{esc(h)}</h1><p>{esc(sub)}</p></section>{credit}</div>'
 
         def enquiry(n):
             body = t('Please help me check this course, the intake, total fees and entry requirements before I make any payment.',

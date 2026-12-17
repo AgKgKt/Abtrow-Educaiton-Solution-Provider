@@ -13,3 +13,6 @@
 .ab .steps li p{margin-top:2px}
 .ab .routes small{display:block;color:#56627a;margin-top:4px}
 .ab .profile .note{font-size:.92em}
+
+.ab .sky{position:relative}.ab .sky .credit{position:absolute;right:14px;bottom:8px;font-size:.72em;color:#ffffffb0}.ab .sky .credit a{color:inherit}
+p.credit{font-size:.78em;color:#6b7a90;margin:10px 0 0}p.credit a{color:inherit}
