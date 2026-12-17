@@ -76,17 +76,97 @@
   var history = store('abtrow-ai-chat') || [];
   var apiOk = null;
   var busy = false;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Abtrow robot face (static markup, no user text) ---------- */
+  function robot(cls) {
+    var wrap = el('span', { class: 'ab-bot ' + (cls || ''), 'aria-hidden': 'true' });
+    wrap.innerHTML =
+      '<svg viewBox="0 0 64 64" focusable="false">' +
+        '<line class="ab-bot-stem" x1="32" y1="5" x2="32" y2="13"/>' +
+        '<circle class="ab-bot-light" cx="32" cy="5" r="3.2"/>' +
+        '<rect class="ab-bot-ear" x="3" y="27" width="6" height="13" rx="3"/>' +
+        '<rect class="ab-bot-ear" x="55" y="27" width="6" height="13" rx="3"/>' +
+        '<rect class="ab-bot-head" x="8" y="12" width="48" height="44" rx="15"/>' +
+        '<rect class="ab-bot-screen" x="14" y="19" width="36" height="29" rx="11"/>' +
+        '<g class="ab-bot-eyes">' +
+          '<circle class="ab-bot-eye" cx="24.5" cy="30" r="5.6"/>' +
+          '<circle class="ab-bot-eye" cx="39.5" cy="30" r="5.6"/>' +
+          '<g class="ab-bot-pupils">' +
+            '<circle class="ab-bot-pupil" cx="24.5" cy="30" r="2.9"/>' +
+            '<circle class="ab-bot-pupil" cx="39.5" cy="30" r="2.9"/>' +
+            '<circle class="ab-bot-glint" cx="25.6" cy="28.8" r=".9"/>' +
+            '<circle class="ab-bot-glint" cx="40.6" cy="28.8" r=".9"/>' +
+          '</g>' +
+        '</g>' +
+        '<circle class="ab-bot-cheek" cx="19" cy="40" r="2.6"/>' +
+        '<circle class="ab-bot-cheek" cx="45" cy="40" r="2.6"/>' +
+        '<path class="ab-bot-mouth" d="M25 39.5 Q32 45.5 39 39.5"/>' +
+        '<path class="ab-bot-grin" d="M23.5 38.5 Q32 48.5 40.5 38.5 Z"/>' +
+      '</svg>';
+    return wrap;
+  }
 
   /* ---------- build UI ---------- */
+  var launchBot = robot('ab-bot-launch');
   var launcher = el('button', { type: 'button', class: 'ab-talk-launch', 'aria-haspopup': 'dialog', 'aria-expanded': 'false' },
-    [el('span', { class: 'ab-talk-dot', 'aria-hidden': 'true' }), el('span', { text: L.open })]);
+    [launchBot, el('span', { class: 'ab-talk-label', text: L.open })]);
   var panel = el('div', { class: 'ab-talk-panel', role: 'dialog', 'aria-modal': 'false', 'aria-label': L.open, hidden: '' });
   var root = el('div', { class: 'ab-talk', lang: mm ? 'my' : 'en' }, [panel, launcher]);
   document.body.appendChild(root);
 
+  /* The launcher robot's eyes follow the mouse or the visitor's finger anywhere on the page. */
+  (function followEyes() {
+    var pupils = launchBot.querySelector('.ab-bot-pupils');
+    var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, idle = 0;
+    function aim(x, y) {
+      var r = launchBot.getBoundingClientRect();
+      var dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height * 0.47);
+      var d = Math.sqrt(dx * dx + dy * dy) || 1;
+      var reach = Math.min(1, d / 160) * 2.6;
+      tx = dx / d * reach; ty = dy / d * reach * 0.85;
+      launchBot.classList.add('watching');
+      clearTimeout(idle);
+      idle = setTimeout(function () { tx = 0; ty = 0; launchBot.classList.remove('watching'); kick(); }, 3500);
+      kick();
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(step); }
+    function step() {
+      raf = 0;
+      var k = calm ? 1 : 0.25;
+      cx += (tx - cx) * k; cy += (ty - cy) * k;
+      pupils.setAttribute('transform', 'translate(' + cx.toFixed(2) + ' ' + cy.toFixed(2) + ')');
+      if (Math.abs(tx - cx) > 0.02 || Math.abs(ty - cy) > 0.02) kick();
+    }
+    function onPoint(e) { if (!root.classList.contains('open')) aim(e.clientX, e.clientY); }
+    window.addEventListener('pointermove', onPoint, { passive: true });
+    window.addEventListener('pointerdown', onPoint, { passive: true });
+    window.addEventListener('touchmove', function (e) {
+      var p = e.touches && e.touches[0];
+      if (p) onPoint(p);
+    }, { passive: true });
+  })();
+
+  function personIcon() {
+    var s = el('span', { class: 'ab-talk-num', 'aria-hidden': 'true' });
+    s.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><circle cx="12" cy="8" r="4" fill="currentColor"/>' +
+      '<path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="currentColor"/></svg>';
+    return s;
+  }
+
+  var headBot = null;
+  function botMood(mood) {
+    if (!headBot) return;
+    headBot.classList.remove('thinking', 'happy');
+    if (mood) headBot.classList.add(mood);
+    if (mood === 'happy') setTimeout(function () { headBot && headBot.classList.remove('happy'); }, 1800);
+  }
+
   function header(titleText, showBack) {
+    headBot = showBack === 'chat' ? robot('ab-bot-head-icon') : null;
     return el('div', { class: 'ab-talk-head' }, [
       showBack ? el('button', { type: 'button', class: 'ab-talk-icon', 'aria-label': L.back, onclick: showMenu, text: '‹' }) : null,
+      headBot,
       el('strong', { text: titleText }),
       showBack === 'chat' ? el('button', { type: 'button', class: 'ab-talk-link', onclick: restart, text: L.restart }) : null,
       el('button', { type: 'button', class: 'ab-talk-icon', 'aria-label': L.close, onclick: close, text: '×' })
@@ -97,7 +177,7 @@
     panel.innerHTML = '';
     panel.classList.remove('chat');
     var aiBtn = el('button', { type: 'button', class: 'ab-talk-choice', onclick: showChat }, [
-      el('span', { class: 'ab-talk-num', text: '1' }),
+      robot('ab-bot-choice'),
       el('span', null, [el('b', { text: L.aiTab }), el('small', { text: L.aiSub })])
     ]);
     if (apiOk === false) aiBtn.disabled = true;
@@ -105,7 +185,7 @@
     panel.appendChild(el('div', { class: 'ab-talk-body' }, [
       aiBtn,
       el('button', { type: 'button', class: 'ab-talk-choice', onclick: showHuman }, [
-        el('span', { class: 'ab-talk-num', text: '2' }),
+        personIcon(),
         el('span', null, [el('b', { text: L.humanTab }), el('small', { text: L.humanSub })])
       ])
     ]));
@@ -156,16 +236,49 @@
     input.focus();
   }
 
-  function bubble(role, text, sources, handoff) {
-    var b = el('div', { class: 'ab-talk-msg ' + (role === 'user' ? 'me' : 'bot') });
-    String(text).split(/\n{2,}/).forEach(function (para) {
-      var p = el('p');
-      para.split('\n').forEach(function (line, i) {
-        if (i) p.appendChild(el('br'));
-        p.appendChild(document.createTextNode(line));
+  /* ---------- message formatting: paragraphs, "- " lists, **bold**, links (DOM only, no innerHTML) ---------- */
+  function inline(parent, text) {
+    var re = /(\*\*[^*]+\*\*|https?:\/\/[^\s)<>]+)/g, last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var tok = m[0];
+      if (tok.slice(0, 2) === '**') parent.appendChild(el('b', { text: tok.slice(2, -2) }));
+      else {
+        var url = tok.replace(/[.,;:!?]+$/, '');
+        parent.appendChild(el('a', { href: url, target: '_blank', rel: 'noopener noreferrer', text: url }));
+        if (url.length < tok.length) parent.appendChild(document.createTextNode(tok.slice(url.length)));
+      }
+      last = m.index + tok.length;
+    }
+    if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  function format(box, text) {
+    box.textContent = '';
+    String(text).split(/\n{2,}/).forEach(function (block) {
+      var list = null, p = null;
+      block.split('\n').forEach(function (line) {
+        var item = line.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)$/);
+        if (item) {
+          p = null;
+          if (!list) { list = el(/^\s*\d/.test(line) ? 'ol' : 'ul'); box.appendChild(list); }
+          var li = el('li'); inline(li, item[1]); list.appendChild(li);
+        } else if (line.trim()) {
+          list = null;
+          if (p) p.appendChild(el('br')); else { p = el('p'); box.appendChild(p); }
+          inline(p, line.trim());
+        }
       });
-      b.appendChild(p);
     });
+  }
+
+  /* Keep the start of a new reply in view: follow it while it grows, never scroll past its top. */
+  function follow(b) {
+    var target = Math.min(b.offsetTop - 10, log.scrollHeight - log.clientHeight);
+    if (target > log.scrollTop) log.scrollTop = target;
+  }
+
+  function extras(b, sources, handoff) {
     if (sources && sources.length) {
       var s = el('div', { class: 'ab-talk-src' }, [el('span', { text: L.sources + ': ' })]);
       sources.forEach(function (src, i) {
@@ -175,6 +288,42 @@
       b.appendChild(s);
     }
     if (handoff) b.appendChild(el('button', { type: 'button', class: 'ab-talk-link', onclick: showHuman, text: L.handoff }));
+  }
+
+  function bubble(role, text, sources, handoff, animate) {
+    var b = el('div', { class: 'ab-talk-msg ' + (role === 'user' ? 'me' : 'bot') });
+    var box = el('div', { class: 'ab-talk-text' });
+    b.appendChild(box);
+    log.appendChild(b);
+    if (!animate || calm) {
+      format(box, text);
+      extras(b, sources, handoff);
+      if (role === 'user' || !animate) log.scrollTop = log.scrollHeight; else follow(b);
+      return Promise.resolve(b);
+    }
+    /* Reveal the reply word by word (about 1–1.5 s in total) so it reads like a conversation. */
+    var words = String(text).split(/(\s+)/), shown = 0;
+    var perTick = Math.max(2, Math.ceil(words.length / 55));
+    b.classList.add('typing');
+    return new Promise(function (done) {
+      (function tick() {
+        shown = Math.min(words.length, shown + perTick);
+        format(box, words.slice(0, shown).join(''));
+        follow(b);
+        if (shown < words.length) return setTimeout(tick, 24);
+        b.classList.remove('typing');
+        extras(b, sources, handoff);
+        follow(b);
+        done(b);
+      })();
+    });
+  }
+
+  function typingDots() {
+    var b = el('div', { class: 'ab-talk-msg bot wait', role: 'status' }, [
+      el('span', { class: 'ab-talk-dots', 'aria-hidden': 'true' }, [el('i'), el('i'), el('i')]),
+      el('span', { class: 'ab-talk-sr', text: L.thinking })
+    ]);
     log.appendChild(b);
     log.scrollTop = log.scrollHeight;
     return b;
@@ -194,8 +343,8 @@
     input.value = '';
     history.push({ role: 'user', content: q });
     bubble('user', q);
-    var wait = bubble('assistant', L.thinking);
-    wait.classList.add('wait');
+    var wait = typingDots();
+    botMood('thinking');
     busy = true; sendBtn.disabled = true;
 
     fetch(API, {
@@ -216,11 +365,13 @@
       var m = { role: 'assistant', content: d.reply, sources: d.sources || [], handoff: !!d.handoff };
       history.push(m);
       store('abtrow-ai-chat', history);
-      bubble(m.role, m.content, m.sources, m.handoff);
-    }).catch(function () {
+      botMood('happy');
+      return bubble(m.role, m.content, m.sources, m.handoff, true);
+    }, function () {
       wait.remove();
       history.pop();
-      bubble('assistant', L.error, null, true);
+      botMood('');
+      return bubble('assistant', L.error, null, true, true);
     }).then(function () {
       busy = false; sendBtn.disabled = false; input.focus();
     });
