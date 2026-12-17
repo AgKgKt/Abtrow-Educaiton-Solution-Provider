@@ -1,0 +1,35 @@
+#budget{scroll-margin-top:80px;padding-block:60px}
+#budget *{min-width:0;overflow-wrap:anywhere;letter-spacing:normal}
+#budget .calcIntro{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+#budget .calcIntro label{width:min(100%,290px)}
+#budget h2{margin:5px 0;font-size:clamp(2rem,4vw,3.6rem)}
+#budget small{font:600 .82rem/1.65 Arial;color:#54627b}
+#budget .sheet{display:grid;grid-template-columns:1.48fr 1fr;gap:24px;align-items:start;margin-top:26px}
+#budget form,#budget .balance,#budget .notes{padding:clamp(16px,2vw,32px);background:white;border:1px solid #d6e0ed;border-radius:18px}
+#budget h3{font:normal 1.6rem/1.35 Georgia,serif;margin:0 0 20px}
+#budget h4{font-size:1.1rem;margin:24px 0 12px}
+#budget .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#budget label{font-size:.94rem;display:flex;flex-direction:column;font-weight:bold}
+#budget input,#budget select{font-size:1.08rem;font-weight:400;line-height:1.65;margin-top:5px}
+#budget label small{margin-top:auto}
+#budget .scenarios{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+#budget button{font-size:.9rem;padding:10px 13px}
+#budget .scenarios button{background:#ecf2fa;color:#123363}
+#budget .scenarios button[aria-pressed=true]{background:#123363;color:white}
+#budget .balance{background:#051d43;color:white;border:0}
+#budget .balance small{color:#ffd886}
+#budget .balance h3{margin:16px 0 0;font:inherit}
+#budget output{font:normal clamp(1.55rem,2.6vw,2.6rem)/1.4 Georgia;margin:0 0 10px;color:#ffda83}
+#budget .line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;border-bottom:1px solid #ffffff38;padding:12px 0}
+#budget .cash{margin:20px 0 0}
+#budget .cash strong{display:block;font-size:1.35rem}
+#budget .balance p,#budget .hint,#budget .notes{font-size:.94rem}
+#budget .balance p{color:#dae7fa;margin-bottom:0}
+#budget .notes{margin-top:18px}
+#budget .notes h4:first-child{margin-top:0}
+#budget a{display:inline-block;color:#154784;padding:3px 0;text-decoration:underline;text-underline-offset:3px}
+#budget .notes a{display:block}
+#budget .brake{padding:18px 22px;background:#fff0d6;border-left:5px solid #c47a00;color:#612f06}
+#budget :lang(my):is(h2,h3,label,p,button,select,span,h4){line-height:1.9}
+@media(max-width:880px){#budget .sheet{grid-template-columns:1fr}}
+@media(max-width:540px){#budget .fields{grid-template-columns:1fr}#budget{width:92%}#budget .calcIntro label{width:100%}}

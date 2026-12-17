@@ -1,0 +1,13 @@
+.de .sky{background-image:linear-gradient(90deg,#021438 5%,#021438dd 43%,#02143855),url(./1.webp)}
+.de,.de *{min-width:0;overflow-wrap:anywhere;letter-spacing:normal}
+.de .guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin:20px 0}
+.de .guides>div{background:#eef4fb;border-radius:15px;padding:23px;display:flex;flex-direction:column}
+.de .guides strong{color:#885309}.de .guides h3{margin:9px 0 0;font:normal 1.55rem/1.35 Georgia,serif}
+.de .guides a,.de .uni .actions{margin-top:auto}.de #find{margin:42px 0 20px}.de [id]{scroll-margin-top:100px}
+.de .schoolmark{display:block;width:175px;max-width:100%;height:auto}
+.de .uni h3,.de .sky h1{line-height:1.29}.de .btn,.de button,.de label{height:auto;white-space:normal;max-width:100%}
+.de #filters{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}
+.de #filters :is(input,select){width:100%;height:auto;min-height:56px;line-height:1.9;padding-block:10px}
+.de :lang(my):is(h1,h2,h3,p,label,a,button,strong,.place){line-height:1.95;letter-spacing:normal}
+.de .uni p{line-height:1.65}.de #comparison{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+@media(max-width:650px){.de .sky{background-image:linear-gradient(#021438ba,#021438f2),url(./1.webp)}.de .sky h1{font-size:1.94rem}.de h2{font-size:1.62rem}.de .uni h3{font-size:1.48rem}.de dialog{padding:10px}.de .uni:not([hidden]){padding:17px}.de .tools{position:static}}

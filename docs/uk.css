@@ -1,0 +1,26 @@
+.uk .sky{background-image:linear-gradient(90deg,#021438 4%,#021438e6 35%,#02143844),url(./0.webp);background-position:center 55%}
+.uk .sky section{padding-block:38px}.uk .sky h1{font-size:clamp(2.25rem,4vw,4rem);margin:14px 0}.uk .sky p{margin-bottom:0}
+.uk .alert{background:#fff5df;border-left:5px solid #cb8100;border-radius:6px;padding:20px 25px;line-height:1.55;color:#442b06}
+.uk .alert strong{font-size:1.15rem}.uk .alert p{max-width:1050px;margin:7px 0}.uk .quick{display:flex;gap:14px 26px;flex-wrap:wrap;margin:22px 0 36px}.uk .quick a:first-child{font-weight:700}
+.uk #directory,.uk .profile{padding-top:26px}.uk #filters{padding:20px}.uk .profile{max-width:940px}.profile h2{margin-top:38px;font-size:2rem}
+.uk #schools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+.uk .uni:not([hidden]){display:flex;flex-direction:column;border-radius:15px;border:1px solid #ccd7e5;background:white;padding:22px;width:100%;margin:0;min-width:0;position:static;color:#021438;overflow-wrap:anywhere}
+.uk .uni h3{font:normal 1.75rem/1.17 Georgia;margin:9px 0 14px}.uk .uni h3 a{text-decoration:none}.uk .uni p{color:#31445e;font-size:1rem;margin:14px 0;max-width:none}
+.uk .place{color:#56657c;font-size:.91rem}.uk .badge{display:inline-block;align-self:start;color:#23496b;background:#eaf3ff;padding:5px 9px;border-radius:6px;font-size:.875rem;font-weight:600}.uk .plan{background:#fff0ce;color:#754500}.uk .revoked{background:#ffe7e7;color:#932727}
+.uk .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.uk .tags span{font:600 .875rem/1.5 Arial;padding:4px 7px;border:1px solid #bcc9db;border-radius:6px}.uk .parent{margin-top:auto;color:#784b00;font-size:.94rem}.uk .ranks{display:flex;gap:10px 18px;flex-wrap:wrap;border-block:1px solid #e0e6ef;margin:13px 0 18px;padding:12px 0;font-size:.875rem;color:#445775}.uk .ranks strong{display:block;color:#142f57;font-size:.97rem}.uk .uni .actions{justify-content:space-between}.uk .uni .btn{padding:10px 13px}.uk input[type=checkbox]{width:18px;height:18px;margin:0 5px 0 0;vertical-align:middle;accent-color:#061e49}
+.uk .tools{justify-content:space-between;gap:12px}.uk button:disabled{background:#eef1f6;color:#56657c;cursor:default}.uk summary{cursor:pointer;font-weight:bold}
+.uk .routes>div{display:grid;grid-template-columns:100px 1fr;border-bottom:1px solid #d4dce8;padding:14px 0}.uk .routes b{color:#021438;font-weight:bold}.uk .routes a{color:#124f8d}
+.uk dialog{width:min(1100px,97vw);border:0;border-radius:14px;color:inherit;padding:20px}.uk dialog::backdrop{background:#021438aa}.uk #comparison{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);gap:12px;margin-top:15px;overflow:auto}.uk #comparison label{display:none}.uk .uni .extra{max-width:100%;color:#183452;border-top:1px solid #ccd7e5;padding-top:12px}.uk :lang(my){line-height:1.9}
+@media(max-width:650px){.uk #filters{grid-template-columns:1fr}.uk .sky{background-image:linear-gradient(#021438bb,#021438d9),url(./0.webp)}.uk .alert{padding:16px}.uk #comparison{grid-auto-flow:row;grid-template-columns:1fr}.uk .tools label{width:100%}.uk .tools button{padding:10px 12px}.uk .routes>div{grid-template-columns:88px 1fr}.uk .quick{gap:10px 16px}}
+
+/* Keep inline school and ranking links inside their text lines. */
+.uk .uni h3{line-height:1.29;letter-spacing:normal}
+.uk .uni h3 a,.uk .uni .ranks a{padding:0;background:transparent;overflow-wrap:anywhere}
+.uk .uni .ranks>div{min-width:0;max-width:100%;line-height:1.6;overflow-wrap:anywhere}
+.uk .uni .ranks strong{margin-top:3px}
+.uk .uni .actions{flex-wrap:wrap;gap:12px}
+.uk .uni .actions .btn{background:#021e49;color:#fff;padding:10px 14px;height:auto;white-space:normal;max-width:100%}
+.uk .uni .actions .btn:hover{background:#16477c}
+.uk .uni:lang(my) :is(p,.place,.parent,.badge,.actions label,.actions .btn,.ranks>div){line-height:1.95;letter-spacing:normal}
+@media(max-width:650px){.uk .uni h3{font-size:1.48rem}.uk .uni:not([hidden]){padding:17px}.uk #comparison{grid-auto-columns:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}}
+.sky .costjump{display:inline-block;color:#ffda83;margin-top:16px;text-underline-offset:4px;font-weight:600}
