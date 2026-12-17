@@ -1,9 +1,10 @@
-/* Abtrow light theme (Dec 2026). Loaded last on every page.
-   White surfaces, navy text, logo gold as the only accent, one font family (Noto Sans + Noto Sans Myanmar), tighter spacing. */
+/* Abtrow theme (Dec 2026). Loaded last on every page.
+   Logo deep blue (#02194b) for header, footer, buttons and headings; white text on deep blue; white reading areas;
+   one font family (Noto Sans + Noto Sans Myanmar), tighter spacing. */
 :root{
-  --ink:#0b1b33;--navy:#021438;--muted:#4a5a72;--line:#e3e9f1;
+  --ink:#0b1b33;--navy:#02194b;--blue:#1d4ed8;--blue-soft:#eaf1ff;--blue-line:#c9d8f5;--muted:#4a5a72;--line:#e3e9f1;
   --pale:#f5f8fc;--pale2:#eef4fb;
-  --gold:#ffda83;--gold-btn:#f6c453;--gold-text:#9a6c0c;--gold-soft:#fff6df;--gold-line:#f2d58c;
+  --gold:#ffda83;--gold-btn:#f6c453;--gold-text:#1d4ed8;--gold-soft:#eaf1ff;--gold-line:#c9d8f5;
   --font:"Noto Sans","Noto Sans Myanmar",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 /* one font for every letter */
@@ -16,7 +17,7 @@ h3{font-size:1.12rem!important;line-height:1.4!important}
 html[lang=my] h1{font-size:clamp(1.7rem,3vw,2.3rem)!important;line-height:1.7!important}
 html[lang=my] h2{font-size:clamp(1.35rem,2vw,1.7rem)!important;line-height:1.75!important}
 html[lang=my] h3{line-height:1.8!important}
-b,.hero b{color:var(--gold-text)!important;font-weight:700}
+b,.hero b{color:var(--navy)!important;font-weight:700}
 a{color:inherit}
 section a:not(.card,.btn,.chip,.tile),.more a,.trust-note a{color:var(--gold-text)}
 /* tighter spacing */
@@ -28,25 +29,25 @@ section,aside{padding:40px 0}
 @media(max-width:680px){section,aside{padding:28px 0}}
 
 /* buttons */
-.btn,button.btn{background:var(--gold-btn)!important;color:var(--navy)!important;font-weight:700;border-radius:10px}
-.btn:hover{background:#efb52f!important}
+.btn,button.btn{background:var(--navy)!important;color:#fff!important;font-weight:700;border-radius:10px}
+.btn:hover{background:#0b2f7a!important}
 .outline,.btn.outline{background:#fff!important;border:1.5px solid var(--navy)!important;color:var(--navy)!important}
 .filters button{background:#fff;color:var(--navy)}
-.filters .on{background:var(--gold-btn)!important;color:var(--navy)!important;border-color:var(--gold-btn)!important}
+.filters .on{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
 
-/* header: white */
-header.top{background:#fff!important;color:var(--navy)!important;box-shadow:0 1px 0 var(--line)!important}
+/* header: logo deep blue, white text */
+header.top{background:var(--navy)!important;color:#fff!important;box-shadow:none!important}
 header.top .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-header.top .logo img{width:46px!important;height:46px!important}
-header.top .logo strong{display:block;font-size:1.15rem;letter-spacing:.06em;color:var(--navy);line-height:1.1}
-header.top .logo small{display:block;font-size:.72rem;color:var(--gold-text);font-weight:600;letter-spacing:.02em}
-header.top .menu a{color:var(--ink)!important;font-weight:500}
-header.top .menu a:hover{color:var(--gold-text)!important}
-header.top .menu a[aria-current]{color:var(--gold-text)!important;border-color:var(--gold-btn)!important}
-header.top .lang{color:var(--navy)!important;border-left-color:var(--line)!important}
-header.top .burger{background:var(--pale2)!important;color:var(--navy)!important}
-@media(max-width:1060px){header.top .menu{background:#fff!important;box-shadow:0 14px 24px #0214381f!important;border-top:1px solid var(--line)}
-  header.top .menu a{border-bottom:1px solid var(--line)!important}}
+header.top .logo img{width:46px!important;height:46px!important;border-radius:10px}
+header.top .logo strong{display:block;font-size:1.15rem;letter-spacing:.06em;color:#fff;line-height:1.1}
+header.top .logo small{display:block;font-size:.72rem;color:#c8d6f0;font-weight:500;letter-spacing:.02em}
+header.top .menu a{color:#fff!important;font-weight:500}
+header.top .menu a:hover{color:#c8d6f0!important}
+header.top .menu a[aria-current]{color:#fff!important;border-color:#fff!important}
+header.top .lang{color:#fff!important;border-left-color:#ffffff40!important}
+header.top .burger{background:#ffffff1f!important;color:#fff!important}
+@media(max-width:1060px){header.top .menu{background:var(--navy)!important;box-shadow:0 14px 24px #02194b40!important;border-top:1px solid #ffffff26}
+  header.top .menu a{border-bottom:1px solid #ffffff1f!important}}
 
 /* home hero: light, photo on the right */
 .hero{background:var(--pale)!important;color:var(--ink)!important}
@@ -89,30 +90,30 @@ header.top .burger{background:var(--pale2)!important;color:var(--navy)!important
 .ab .facts>div,#budget .balance,.stories #choose{background:var(--pale2)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
 .ab .facts>div *,#budget .balance *,.stories #choose *{color:inherit}
 .ab .facts>div strong,#budget .balance strong,.stories #choose h2{color:var(--navy)!important}
-.uk .uni .actions .btn,.magyar #schools .btn{background:var(--gold-btn)!important;color:var(--navy)!important}
+.uk .uni .actions .btn,.magyar #schools .btn{background:var(--navy)!important;color:#fff!important}
 .vn .steps li:before,.steps3 .n,.bus,.rgroup h3 span{background:var(--gold-soft)!important;color:var(--navy)!important;border:1px solid var(--gold-line)}
 .visit-map:not(.on):after{background:#ffffffee!important;color:var(--navy)!important;border:1px solid var(--line)}
 
-/* footer: light */
-footer.foot{background:var(--pale)!important;color:var(--muted)!important;border-top:1px solid var(--line)}
-footer.foot .band{background:var(--gold-soft)!important;border-bottom:1px solid var(--gold-line)}
-footer.foot .band h2{color:var(--navy)!important}footer.foot .band p{color:var(--muted)!important}
-footer.foot .chip{background:#fff!important;color:var(--navy)!important;border:1px solid var(--line)!important}
-footer.foot h3{color:var(--navy)!important;font-size:.85rem!important;letter-spacing:.06em;text-transform:uppercase}
-footer.foot a{color:var(--ink)!important}footer.foot a:hover{color:var(--gold-text)!important}
-footer.foot strong{color:var(--navy)}
-footer.foot .legal{color:#6b7a90!important;border-top-color:var(--line)!important}
-footer.foot .cols img{width:52px!important;height:52px!important}
+/* footer: deep blue, white text */
+footer.foot{background:var(--navy)!important;color:#d5def0!important;border-top:0}
+footer.foot .band{background:#0b2a66!important;border-bottom:1px solid #ffffff1f}
+footer.foot .band h2{color:#fff!important}footer.foot .band p{color:#d5def0!important}
+footer.foot .chip{background:#fff!important;color:var(--navy)!important;border:0!important}
+footer.foot h3{color:#fff!important;font-size:.85rem!important;letter-spacing:.06em;text-transform:uppercase}
+footer.foot a{color:#fff!important}footer.foot a:hover{color:#c8d6f0!important}
+footer.foot strong{color:#fff}
+footer.foot .legal{color:#aebbd4!important;border-top-color:#ffffff26!important}
+footer.foot .cols img{width:52px!important;height:52px!important;border-radius:11px}
 
 /* mobile contact bar: white */
 .dock{background:#fff!important;border-top:1px solid var(--line)!important;box-shadow:0 -6px 18px #0214380f}
 .dock a{background:var(--pale2)!important;color:var(--navy)!important}
-.dock a.call{background:var(--gold-btn)!important;color:var(--navy)!important}
+.dock a.call{background:var(--navy)!important;color:#fff!important}
 
 /* Abtrow AI chat panel */
 .ab-talk-head{background:#fff!important;color:var(--navy)!important;border-bottom:1px solid var(--line)}
 .ab-talk-msg.me{background:var(--gold-soft)!important;color:var(--navy)!important;border-color:var(--gold-line)!important}
-.ab-talk .ab-talk-send,.ab-talk .ab-talk-plan-cta{background:var(--gold-btn)!important;color:var(--navy)!important}
+.ab-talk .ab-talk-send,.ab-talk .ab-talk-plan-cta{background:var(--navy)!important;color:#fff!important}
 .ab-talk-num{background:var(--gold-soft)!important;color:var(--navy)!important}
 
 /* home hero: text never runs over the photo */
@@ -126,3 +127,19 @@ footer.foot .cols img{width:52px!important;height:52px!important}
   .hero img{height:280px!important}
   .hero:after{background:linear-gradient(transparent 130px,var(--pale) 280px)!important}
   .hero article{padding:240px 0 32px!important}}
+
+/* no gold letters anywhere */
+.card span small{color:#fff!important;opacity:.9}
+.ulist .tags span{background:var(--blue-soft)!important;color:var(--navy)!important;border-color:var(--blue-line)!important}
+.hero .tag,.tag{color:var(--blue)!important}
+a em{color:var(--blue)!important}
+/* buttons on deep blue: white with deep blue text */
+header.top .btn,footer.foot .btn{background:#fff!important;color:var(--navy)!important}
+header.top .btn:hover,footer.foot .btn:hover{background:#dfe8fa!important}
+/* Abtrow AI launcher and chat accents: deep blue / white */
+.ab-talk .ab-talk-launch{background:var(--navy)!important;color:#fff!important}
+.ab-talk .ab-talk-launch:hover{background:#0b2f7a!important}
+.ab-talk-contact.primary{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}
+.ab-talk-contact.primary *{color:#fff!important}
+.ab-talk .ab-talk-chip:hover{background:var(--blue-soft)!important;border-color:var(--blue-line)!important}
+.ab-talk-msg.me a,.ab-talk-head .ab-talk-link{color:var(--blue)!important}
