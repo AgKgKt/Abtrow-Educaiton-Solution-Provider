@@ -8,9 +8,12 @@ header.top nav{height:72px;gap:22px;position:relative}
 header.top nav a:first-child{margin-right:0}
 header.top .logo img{width:56px;height:auto}
 header.top .menu{display:flex;gap:26px;margin-left:auto}
-header.top .menu a{color:#d9e2f0;font-size:.97rem;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+header.top .menu a{white-space:nowrap;color:#d9e2f0;font-size:.97rem;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 header.top .menu a:hover{color:#fff;text-decoration:none}
 header.top .menu a[aria-current]{color:#ffda83;border-color:#ffda83}
+header.top .menu a.plink[hidden]{display:none}
+header.top .menu a.plink{color:#fff;font-weight:600;border:1px solid #ffffff66;border-radius:999px;padding:6px 14px}
+header.top .menu a.plink:hover{background:#ffffff1a}
 header.top .lang{border-left:1px solid #ffffff44;padding-left:22px;font-size:.95rem}
 header.top .btn{padding:10px 18px;font-size:.95rem;white-space:nowrap}
 header.top .burger{display:none;background:none;color:#fff;font-size:1.6rem;line-height:1;padding:8px 10px;border-radius:8px}
@@ -20,9 +23,13 @@ header.top .burger:hover{background:#ffffff14}
  header.top.open .menu{display:flex}
  header.top .menu a{padding:13px 0;border:0;border-top:1px solid #ffffff1a;font-size:1.05rem}
  header.top .menu a[aria-current]{border-color:#ffffff1a}
+ header.top .menu a.plink{border:0;border-top:1px solid #ffffff1a;border-radius:0;padding:13px 0}
  header.top .lang{margin-left:auto;border:0;padding:0}
  header.top .burger{display:block}
 }
+/* when the Student login button is showing, the full menu needs more room: use the ☰ menu below these widths */
+@media(max-width:1400px){html[lang=my] header.top.portal-on .menu{display:none;position:absolute;top:100%;left:-6%;right:-6%;flex-direction:column;gap:0;background:#021438;padding:6px 6% 16px;box-shadow:0 14px 24px #0007}html[lang=my] header.top.portal-on.open .menu{display:flex}html[lang=my] header.top.portal-on .menu a{padding:13px 0;border:0;border-top:1px solid #ffffff1a;font-size:1.05rem}html[lang=my] header.top.portal-on .menu a[aria-current]{border-color:#ffffff1a}html[lang=my] header.top.portal-on .menu a.plink{border:0;border-top:1px solid #ffffff1a;border-radius:0;padding:13px 0}html[lang=my] header.top.portal-on .lang{margin-left:auto;border:0;padding:0}html[lang=my] header.top.portal-on .burger{display:block}}
+@media(max-width:1200px){header.top.portal-on .menu{display:none;position:absolute;top:100%;left:-6%;right:-6%;flex-direction:column;gap:0;background:#021438;padding:6px 6% 16px;box-shadow:0 14px 24px #0007}header.top.portal-on.open .menu{display:flex}header.top.portal-on .menu a{padding:13px 0;border:0;border-top:1px solid #ffffff1a;font-size:1.05rem}header.top.portal-on .menu a[aria-current]{border-color:#ffffff1a}header.top.portal-on .menu a.plink{border:0;border-top:1px solid #ffffff1a;border-radius:0;padding:13px 0}header.top.portal-on .lang{margin-left:auto;border:0;padding:0}header.top.portal-on .burger{display:block}}
 @media(max-width:560px){header.top nav{height:64px;gap:12px}header.top .menu{top:64px}header.top .logo img{width:46px}header.top .btn{padding:9px 12px;font-size:.86rem}}
 @media(max-width:400px){header.top .btn{display:none}}
 

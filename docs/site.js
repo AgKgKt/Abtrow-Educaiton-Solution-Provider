@@ -67,3 +67,22 @@
       .then(function () { btn.disabled = false; });
   });
 })();
+
+// Student login button: shown only when the student portal is switched on (checked at most once an hour).
+(function () {
+  var links = document.querySelectorAll('a.plink');
+  if (!links.length) return;
+  function show() {
+    for (var i = 0; i < links.length; i++) links[i].hidden = false;
+    var h = document.querySelector('header.top'); if (h) h.classList.add('portal-on');
+  }
+  var key = 'abtPortalReady';
+  try {
+    var c = JSON.parse(localStorage.getItem(key) || 'null');
+    if (c && Date.now() - c.t < 3600000) { if (c.r) show(); return; }
+  } catch (e) { /* ignore */ }
+  fetch('/api/portal/config', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) {
+    try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), r: !!j.ready })); } catch (e) { /* ignore */ }
+    if (j.ready) show();
+  }).catch(function () {});
+})();

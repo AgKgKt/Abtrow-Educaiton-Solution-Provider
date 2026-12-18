@@ -48,6 +48,8 @@ def header(m, path, lang_href):
     def current(slug):
         return inner.startswith(slug) or (slug == 'destinations/' and inner.startswith('study-in-'))
     menu = ''.join(f'<a href="{home}{s}"{" aria-current=page" if current(s) else ""}>{n}</a>' for s, n in items)
+    # Student login: hidden until /api/portal/config says the portal is switched on (site.js shows it)
+    menu += f'<a class="plink" href="{home}portal/"{" aria-current=page" if inner.startswith("portal/") else ""} hidden>{t("Student login", "ကျောင်းသား ဝင်ရန်")}</a>'
     return (f'<header class="top"><nav><a class="logo" href="{home}"><img src="/logo-mark.png" alt="" width="46" height="46"><span><strong>ABTROW</strong><small>A Better Tomorrow</small></span></a>'
             f'<div class="menu" id="menu">{menu}</div><a class="lang" href="{lang_href}">{t("မြန်မာ", "English")}</a>'
             f'<a class="btn" href="{home}contact/#enquiry">{t("Free consultation", "အခမဲ့ ဆွေးနွေးမယ်")}</a>'
