@@ -1,6 +1,9 @@
 // POST /api/enquiry: the website's "Free consultation" form. Validates the fields and emails them to Abtrow
 // through FormSubmit (formsubmit.co). The first message sends an "Activate form" email to the inbox: click it once.
 // Optional Cloudflare variable ENQUIRY_TO overrides the address.
+// When the student portal is set up (D1 binding DB), an enquiry with an email also opens the student's portal
+// record at stage 1 and emails them a welcome with their next step and the nearest intake.
+import { ready, cleanEmail, cleanPhone, newId, now, audit, loadStudent, emailSummary } from './_portal.js';
 
 const DEST = {
   'united-kingdom': 'United Kingdom', germany: 'Germany', hungary: 'Hungary', thailand: 'Thailand', singapore: 'Singapore',
@@ -59,7 +62,24 @@ export async function onRequestPost({ request, env, waitUntil }) {
     return { ok, message: String(j.message || '').slice(0, 200) };
   }).catch((e) => { console.log('enquiry relay error', String(e)); return { ok: false, message: 'network' }; });
   waitUntil(relay);
+  const portalEmail = cleanEmail(email);
+  if (ready(env) && portalEmail) waitUntil(openPortalRecord(env, request, { name, email: portalEmail, phone: cleanPhone(contact), lang: d.lang === 'my' ? 'my' : 'en',
+    destination: DEST[clean(d.destination, 30)] ? clean(d.destination, 30) : '', level: clean(d.level, 40), start: clean(d.start, 40) }));
   const res = await Promise.race([relay, new Promise((r) => setTimeout(() => r({ pending: true }), 15000))]);
   if (res.pending) return json({ ok: true, pending: true });
   return res.ok ? json({ ok: true }) : json({ ok: false, error: 'relay', note: res.message }, 502);
+}
+
+async function openPortalRecord(env, request, p) {
+  try {
+    if (await env.DB.prepare('SELECT id FROM students WHERE email = ?').bind(p.email).first()) return;
+    const id = newId(), t = now();
+    await env.DB.prepare(`INSERT INTO students (id, email, name, phone, lang, destination, level, start_term, stage, stage_updated_at, email_ok, sms_ok, marketing_ok, consent_at, consent_source, source, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?, 1, 0, 0, ?, 'enquiry_form', 'enquiry', ?)`)
+      .bind(id, p.email, p.name, p.phone, p.lang, p.destination, p.level, p.start, t, t, t).run();
+    await env.DB.prepare("INSERT INTO events (student_id, kind, to_stage, body, created_at) VALUES (?, 'system', 1, 'registered', ?)").bind(id, t).run();
+    await audit(env, p.email, 'register', id, 'from enquiry form', request);
+    const st = await loadStudent(env, 'id', id);
+    await emailSummary(env, st.s, st.rows, 'welcome');
+  } catch (e) { console.log('portal record', String(e)); }
 }

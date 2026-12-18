@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /staff/
 Sitemap: https://abtrow.pages.dev/sitemap.xml

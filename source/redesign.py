@@ -369,6 +369,10 @@ for m in (0, 1):
     write(path, head(m, path, t('Contact Abtrow', 'Abtrow ကို ဆက်သွယ်ရန်'), t('Call, message on Messenger or Viber, send an enquiry or visit our office in Thaketa, Yangon.', 'ဖုန်း၊ Messenger၊ Viber နဲ့ ဆက်သွယ်ပါ၊ စုံစမ်းမှုပို့ပါ (သို့) သာကေတရုံးကို လာပါ။'))
           + header(m, path, lang_href_for(m, path)) + body + footer(m))
 
+# ---------------------------------------------------------------- student portal and staff page (shells filled by JS)
+import portal_pages
+portal_pages.build(head, header, footer, write, lang_href_for, make_t, pagehead)
+
 # ---------------------------------------------------------------- every page: new header/footer, links, country summaries
 FOLD_WARN = []
 for page in D.rglob('index.html'):

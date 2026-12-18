@@ -279,7 +279,10 @@ def main():
         sys.exit("Run this from the project folder that contains docs/index.html")
     pages = sorted(DOCS.rglob("index.html"))
     chunks, seen = [], set()
+    private = ("portal", "staff")  # sign-in pages: no knowledge to learn from them
     for path in pages:
+        if set(path.parent.relative_to(DOCS).parts) & set(private):
+            continue
         for c in chunk_page(path):
             key = hashlib.sha1((c["section"] + "|" + c["text"]).encode()).hexdigest()
             if key in seen:
@@ -294,7 +297,7 @@ def main():
     data = {"built": date.today().isoformat(), "chunks": chunks}
     out = DOCS / "ai" / "knowledge.json"
     out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    added = install_widget(pages)
+    added = install_widget([p for p in pages if "staff" not in p.parent.relative_to(DOCS).parts])
     en = sum(c["lang"] == "en" for c in chunks)
     print(f"knowledge: {len(chunks)} sections ({en} English, {len(chunks) - en} Myanmar), "
           f"{out.stat().st_size / 1024:.0f} KB -> {out.relative_to(ROOT)}")
