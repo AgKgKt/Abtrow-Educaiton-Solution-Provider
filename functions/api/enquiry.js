@@ -1,6 +1,7 @@
 // POST /api/enquiry: the website's "Free consultation" form. Validates the fields and emails them to Abtrow
 // through FormSubmit (formsubmit.co). The first message sends an "Activate form" email to the inbox: click it once.
 // Optional Cloudflare variable ENQUIRY_TO overrides the address.
+// With the service binding STAFF (→ Worker abtrow-staff), each enquiry also lands in the staff app's Enquiries inbox.
 // When the student portal is set up (D1 binding DB), an enquiry with an email also opens the student's portal
 // record at stage 1 and emails them a welcome with their next step and the nearest intake.
 import { ready, cleanEmail, cleanPhone, newId, now, audit, loadStudent, emailSummary } from './_portal.js';
@@ -62,6 +63,13 @@ export async function onRequestPost({ request, env, waitUntil }) {
     return { ok, message: String(j.message || '').slice(0, 200) };
   }).catch((e) => { console.log('enquiry relay error', String(e)); return { ok: false, message: 'network' }; });
   waitUntil(relay);
+  // Staff app (abtrow-staff Worker): add the enquiry to its Enquiries inbox. STAFF is a Cloudflare service binding,
+  // so this call never leaves Cloudflare and needs no password. Without the binding, nothing happens.
+  if (env.STAFF) waitUntil(Promise.resolve().then(() => env.STAFF.addEnquiry({ name, phone: contact, email, destination: dest === 'Not sure yet' ? '' : dest,
+    level: fields['Study level'] === '-' ? '' : fields['Study level'], start: fields.Start === '-' ? '' : fields.Start,
+    message: fields.Message === '-' ? '' : fields.Message, lang: d.lang === 'my' ? 'Myanmar' : 'English', page: fields.Page, source: 'Website' }))
+    .then((r) => { if (!r || !r.ok) console.log('staff app enquiry', JSON.stringify(r)); })
+    .catch((e) => console.log('staff app enquiry error', String(e))));
   const portalEmail = cleanEmail(email);
   if (ready(env) && portalEmail) waitUntil(openPortalRecord(env, request, { name, email: portalEmail, phone: cleanPhone(contact), lang: d.lang === 'my' ? 'my' : 'en',
     destination: DEST[clean(d.destination, 30)] ? clean(d.destination, 30) : '', level: clean(d.level, 40), start: clean(d.start, 40) }));
